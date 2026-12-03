@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>权利守护者 · 车窗</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#f4f1ea;color:#1f2329;line-height:1.65;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+#app{max-width:700px;margin:0 auto;padding:16px 14px 90px;min-height:100vh}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:linear-gradient(135deg,#c22a30,#8e1a1f);color:#fff;font-size:15px;font-weight:600;letter-spacing:1px;cursor:pointer;margin-top:12px}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost{background:#fff;color:#1f2329;border:1px solid #e6e2d9}
+.btn-sm{padding:9px 14px;font-size:13px;width:auto;border-radius:10px;margin-top:0}
+.btn-mini{padding:5px 10px;font-size:11.5px;border-radius:8px;margin-top:0;border:0;background:#3a5a8c;color:#fff;cursor:pointer}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.chip{font-size:12px;padding:5px 11px;border-radius:999px;background:#fff;border:1px solid #e6e2d9;color:#6b7280;white-space:nowrap}
+.chip-gold{background:#fdf8e8;border-color:#ecdcae;color:#8a6d10;font-weight:600}
+.panel{background:#fff;border:1px solid #e6e2d9;border-radius:16px;padding:16px;margin-bottom:12px}
+.panel-blue{background:#eef2fa;border-color:#d4dff0}
+.panel-gold{background:#fffdf6;border-color:#ecdcae}
+.panel-priv{background:#f8f5ff;border-color:#e0d4f0}
+.panel-reason{background:#fff4e6;border-color:#f5d9b8}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:2px}
+h3{font-size:14px;margin:0 0 8px;color:#6b7280;letter-spacing:1px;font-weight:600}
+p{margin:0 0 8px}.muted{color:#6b7280;font-size:13px}
+input[type=text]{width:100%;padding:12px 14px;border:1px solid #e6e2d9;border-radius:12px;font-size:15px;background:#fff;outline:none}
+.player-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+.player-list li{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e6e2d9;border-radius:10px;padding:9px 12px;font-size:14px}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:#f0ede6;color:#6b7280}
+.tag-green{background:#d4efe3;color:#1f6b48}.tag-bot{background:#e0e7f3;color:#3a5a8c}.tag-gold{background:#ecdcae;color:#6b5410}
+.reveal-card{text-align:center;padding:26px 16px;border-radius:18px;background:linear-gradient(150deg,#1f2329,#11141a);color:#fff;margin-bottom:14px}
+.reveal-card .avatar{width:88px;height:88px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:42px;background:linear-gradient(145deg,#c9a227,#8a6d10)}
+.reveal-card .name{font-size:24px;font-weight:800;letter-spacing:3px}
+.reveal-card .pub{font-size:13px;opacity:.8;margin-top:6px}
+.task-box{background:#fffdf6;border:1px solid #ecdcae;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.task-box .lbl{font-size:11px;letter-spacing:3px;color:#a8861a;font-weight:700;margin-bottom:6px}
+.task-box .txt{font-size:14px;color:#5a4a10;line-height:1.8}
+.script-box{background:linear-gradient(160deg,#1f2329,#2a2f3a);color:#e8e8ed;border-radius:16px;padding:22px 20px;margin-bottom:12px}
+.script-box .chapter{font-size:11px;letter-spacing:4px;color:#c9a227;margin-bottom:10px;font-weight:700}
+.script-box .title{font-size:20px;font-weight:800;letter-spacing:2px;margin-bottom:14px;color:#fff}
+.script-box .txt{font-size:14.5px;line-height:2.05;color:#d6d9df;white-space:pre-wrap}
+.script-box .hook{margin-top:14px;padding-top:12px;border-top:1px solid #333a48;font-size:13px;color:#c9a227;font-style:italic}
+.evidence{background:#fff;border:1px dashed #ddd6c8;border-radius:12px;padding:10px 13px;margin-bottom:8px;font-size:13.5px}
+.evidence .etype{font-size:11px;font-weight:700;color:#c9a227;letter-spacing:1px;margin-bottom:3px}
+.evidence .cred{font-size:10.5px;margin-top:4px;padding:1px 6px;border-radius:99px;display:inline-block}
+.evidence .cred.high{background:#eefaf3;color:#1f8a5b}
+.evidence .cred.mid{background:#fffdf6;color:#a8861a}
+.evidence .cred.low{background:#fdf1f1;color:#c0392b}
+.evidence.private{border-color:#e0d4f0;background:#f8f5ff}
+.evidence.private .etype{color:#6b4c8a}
+.choice-box{background:#eef2fa;border:1px solid #d4dff0;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.choice-box .q{font-size:14px;font-weight:700;color:#3a5a8c;margin-bottom:10px}
+.choice-opt{display:block;width:100%;text-align:left;padding:12px 14px;border:1.5px solid #d4dff0;border-radius:12px;background:#fff;font-size:14px;margin-bottom:8px;cursor:pointer}
+.choice-opt.picked{border-color:#3a5a8c;background:#e4ecfa}
+.reason-box{background:#fff4e6;border:1px solid #f5d9b8;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.reason-box .rq{font-size:14px;font-weight:700;color:#b8860b;margin-bottom:10px}
+.reason-opt{display:block;width:100%;text-align:left;padding:12px 14px;border:1.5px solid #f5d9b8;border-radius:12px;background:#fff;font-size:14px;margin-bottom:8px;cursor:pointer}
+.reason-opt.picked{border-color:#b8860b;background:#fff9ef}
+.chat-box{height:200px;overflow-y:auto;background:#fff;border:1px solid #e6e2d9;border-radius:12px;padding:10px;font-size:13px;display:flex;flex-direction:column;gap:7px}
+.chat-line .who{font-weight:700;color:#b5242a;margin-right:6px}
+.chat-line.ai .who{color:#3a5a8c}
+.chat-line.sys{color:#6b7280;font-style:italic}
+.banner{text-align:center;padding:10px;border-radius:10px;font-weight:700;font-size:14px;margin-bottom:10px}
+.banner.ok{background:#eefaf3;color:#1f8a5b}
+.banner.blue{background:#eef2fa;color:#3a5a8c}
+.banner.gold{background:#fffdf6;color:#a8861a;border:1px solid #ecdcae}
+.banner.red{background:#fdf1f1;color:#c0392b;border:1px solid #f3cfcb}
+.row{display:flex;gap:8px}.row>*{flex:1}.mt8{margin-top:8px}.mt16{margin-top:16px}.center{text-align:center}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.map-loc{background:#fff;border:1.5px solid #e6e2d9;border-radius:14px;padding:14px 12px;cursor:pointer;text-align:center;position:relative}
+.map-loc.visited{border-color:#1f8a5b;background:#eefaf3}
+.map-loc.selected{border-color:#3a5a8c;background:#e4ecfa}
+.map-loc.disabled{opacity:.35;cursor:not-allowed}
+.map-loc .ico{font-size:30px;margin-bottom:4px}
+.map-loc .nm{font-size:13px;font-weight:700}
+.map-loc .st{font-size:10.5px;color:#6b7280;margin-top:3px}
+.location-view{background:#fff;border:1px solid #e6e2d9;border-radius:14px;padding:16px;margin-bottom:12px}
+.location-view .lv-head{font-size:16px;font-weight:800;margin-bottom:4px}
+.location-view .lv-desc{font-size:13px;color:#6b7280;margin-bottom:12px;line-height:1.8}
+.entry-btn{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid #e6e2d9;border-radius:12px;padding:12px 13px;margin-bottom:8px;cursor:pointer;text-align:left;width:100%}
+.entry-btn.done{border-color:#1f8a5b;background:#eefaf3;cursor:default}
+.entry-btn .ebi{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:14px;background:#f3efe7}
+.entry-btn .ebn{flex:1;font-size:13.5px;font-weight:600;color:#3d4450}
+.entry-btn .ebs{font-size:10.5px;color:#6b7280;margin-top:2px;font-weight:400;display:block}
+.dialogue-box{background:#f8f5ef;border:1px solid #e6e2d9;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:13.5px}
+.dialogue-line{display:flex;gap:8px;margin-bottom:8px;line-height:1.7}
+.dialogue-line:last-child{margin-bottom:0}
+.dialogue-line .spk{flex:0 0 auto;font-weight:700;color:#b5242a;font-size:12.5px;min-width:48px}
+.dialogue-line .txt{flex:1;color:#3d4450}
+.narr{font-size:13.5px;color:#4b525c;font-style:italic;line-height:1.85;margin-bottom:10px;padding-left:10px;border-left:2px solid #c9a227}
+.recap-truth{background:linear-gradient(160deg,#1f2329,#2a2f3a);color:#fff;border-radius:16px;padding:20px;margin-bottom:12px}
+.recap-truth .lbl{font-size:11px;letter-spacing:4px;color:#c9a227;margin-bottom:8px;font-weight:700}
+.recap-truth .txt{font-size:14px;line-height:1.95;color:#d6d9df;white-space:pre-wrap}
+.recap-role{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #e6e2d9;font-size:13.5px}
+.recap-role .rn{flex:0 0 100px;font-weight:700}.recap-role .rt{flex:1;color:#3d4450}
+.recap-law{background:#fffdf6;border:1px solid #ecdcae;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.9;color:#5a4a10;margin-bottom:8px}
+.twist-box{background:#fff;border:1px solid #e6e2d9;border-radius:12px;padding:14px 16px;margin-bottom:8px}
+.twist-box .tl{font-size:11px;letter-spacing:2px;color:#b5242a;font-weight:700;margin-bottom:5px}
+.twist-box .tt{font-size:13.5px;color:#3d4450;line-height:1.85}
+.monologue{background:linear-gradient(160deg,#1a1d24,#0f1116);color:#c8ccd4;border-radius:16px;padding:24px 22px;margin-bottom:12px}
+.monologue .ml{font-size:11px;letter-spacing:4px;color:#c9a227;margin-bottom:12px;font-weight:700}
+.monologue .mt{font-size:14.5px;line-height:2.1;white-space:pre-wrap}
+.elevation{background:linear-gradient(160deg,#2a1f1f,#1a1414);color:#e8e0d6;border-radius:16px;padding:24px 22px;margin-bottom:12px}
+.elevation .el{font-size:11px;letter-spacing:4px;color:#c9a227;margin-bottom:12px;font-weight:700}
+.elevation .et{font-size:14.5px;line-height:2.1;white-space:pre-wrap}
+.ending-box{background:linear-gradient(160deg,#1f2329,#2a2f3a);color:#fff;border-radius:16px;padding:24px 22px;margin-bottom:12px;text-align:center}
+.ending-box .et{font-size:18px;font-weight:800;letter-spacing:2px;margin-bottom:10px;color:#c9a227}
+.ending-box .ed{font-size:14px;line-height:1.9;color:#d6d9df;white-space:pre-wrap}
+.score-box{background:linear-gradient(160deg,#fffdf6,#fdf8e8);border:2px solid #ecdcae;border-radius:16px;padding:22px 20px;margin-bottom:12px}
+.score-box .st{font-size:13px;letter-spacing:3px;color:#a8861a;font-weight:700;margin-bottom:14px;text-align:center}
+.score-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed #ecdcae;font-size:13.5px}
+.score-row:last-child{border-bottom:0}
+.score-row .sr-name{color:#5a4a10}
+.score-row .sr-val{font-weight:700;color:#a8861a}
+.score-row .sr-val.full{color:#1f8a5b}
+.score-row .sr-val.zero{color:#c0392b}
+.score-total{text-align:center;margin-top:16px;padding-top:14px;border-top:2px solid #ecdcae}
+.score-total .stv{font-size:42px;font-weight:800;color:#b5242a;line-height:1.1}
+.score-total .stl{font-size:11px;color:#a8861a;letter-spacing:3px;margin-top:4px}
+.score-rank{display:inline-block;margin-top:12px;padding:8px 22px;border-radius:99px;background:linear-gradient(135deg,#c9a227,#a8861a);color:#fff;font-weight:700;letter-spacing:2px;font-size:15px}
+.loading{padding:60px 20px;text-align:center;color:#6b7280;font-size:14px}
+.err-box{padding:20px;background:#fdf1f1;border:1px solid #f3cfcb;border-radius:12px;margin:20px;color:#c0392b;font-size:13px;white-space:pre-wrap;word-break:break-all}
+.peer-status{font-size:12px;color:#6b7280;text-align:center;margin-top:8px}
+.peer-status.ready{color:#1f8a5b}.peer-status.err{color:#c0392b}
+.music-toggle{position:fixed;bottom:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#1f2329;color:#c9a227;border:0;font-size:20px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:100;display:grid;place-items:center}
+.music-toggle.playing{background:#c9a227;color:#1f2329}
+.music-panel{background:#fff;border:1px solid #e6e2d9;border-radius:16px;padding:16px;margin-bottom:12px}
+.music-panel .status{font-size:12px;color:#6b7280;margin-top:8px;padding:8px;background:#f8f5ef;border-radius:8px;white-space:pre-wrap;word-break:break-all}
+</style>
+</head>
+<body>
+<button class="music-toggle" id="musicToggle" title="播放/暂停背景音乐">♪</button>
+<div id="app"><div class="loading">正在加载…</div></div>
+<audio id="bgm" loop preload="auto"></audio>
+<input type="file" id="musicFile" accept="audio/*" style="display:none">
+
+<script>
+window.onerror = function(msg, url, line, col, err){
+  var box = '<div class="err-box"><b>脚本出错了：</b><br>' + msg + '<br>行号：' + line;
+  if(err && err.stack){ box += '<br><br>' + err.stack; }
+  box += '</div>';
+  document.getElementById('app').innerHTML = box;
+  return false;
+};
+</script>
+<script>
+(function(){
+'use strict';
+var $ = function(s){ return document.querySelector(s); };
+var app = function(){ return document.getElementById('app'); };
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+/* ============================================================
+   音乐
+   ============================================================ */
+var music = {
+  el: null, playing: false,
+  init: function(){
+    music.el = document.getElementById('bgm');
+    if(!music.el) return;
+    var toggle = document.getElementById('musicToggle');
+    if(toggle){ toggle.onclick = function(){ if(music.playing){ music.pause(); } else { music.play(); } }; }
+    music.el.addEventListener('error', function(){
+      var err = music.el.error;
+      var msg = '音乐加载失败。\n';
+      if(err){
+        if(err.code === 4) msg += '音频格式不支持，或文件地址无效。建议使用 mp3 格式。';
+        else if(err.code === 3) msg += '音频解码失败，文件可能损坏。';
+        else if(err.code === 2) msg += '网络错误，无法获取音频文件。';
+        else msg += '错误代码：' + err.code;
+      }
+      alert(msg + '\n\n请在大厅点击"选择本地音乐文件"重新加载。');
+    });
+  },
+  play: function(){
+    if(!music.el) return;
+    if(!music.el.src && !music.el.querySelector('source')){ alert('还没有选择音乐文件。\n\n请在游戏大厅点击"选择本地音乐文件"。'); return; }
+    var p = music.el.play();
+    if(p && p.then){ p.then(function(){ music.playing = true; updateMusicUI(); }).catch(function(err){ alert('播放失败：' + err.message + '\n\n可能原因：\n1. 浏览器拦截了自动播放，请再点一次 ♪\n2. 音频格式不支持，请换成 mp3'); }); }
+    else { music.playing = true; updateMusicUI(); }
+  },
+  pause: function(){ if(!music.el) return; music.el.pause(); music.playing = false; updateMusicUI(); },
+  loadFile: function(file){ if(!music.el || !file) return; var url = URL.createObjectURL(file); music.el.src = url; music.el.load(); var s = document.getElementById('musicStatus'); if(s) s.textContent = '已加载：' + file.name + '。点右下角 ♪ 开始播放。'; },
+  loadUrl: function(url){ if(!music.el || !url) return; music.el.src = url; music.el.load(); var s = document.getElementById('musicStatus'); if(s) s.textContent = '已加载网络音频：' + url + '。点右下角 ♪ 开始播放。'; }
+};
+function updateMusicUI(){ var t = document.getElementById('musicToggle'); if(!t) return; if(music.playing){ t.classList.add('playing'); } else { t.classList.remove('playing'); } }
+
+/* ============================================================
+   数据
+   ============================================================ */
+var DATA = {
+  chapters: ['车窗', '见鬼', '宿舍', '真相'],
+  chars: [
+    { id: 'zhaodi', name: '招娣', emoji: '👧', info: '大二学生，宿舍里最勤快本分的农村女孩，全村夸的"金凤凰"', task: '让所有人相信你只是一个本分老实的农村女孩，与周晓棠的死无关。', taskType: 'protect',
+      selfIntro: '我叫招娣。招弟，招一个弟弟来的意思。我爸妈给我起这个名，是想让我给家里带个儿子。后来弟弟真的来了。\n\n我是从农村考出来的。村里人都叫我"金凤凰"。其实我知道，我不是飞出来的。我是被"让"出来的。\n\n在大学里，我每天最早起，帮全宿舍打水、带饭、占座。大家都说"招娣真好"。我笑笑，说"应该的"。',
+      chapters: [
+        { script: '我叫招娣。这个名字是我奶奶取的，意思再直白不过——招一个弟弟来。\n\n我七岁那年，弟弟出生了。从那天起，家里所有好东西都是他的。鸡蛋是他的，新衣服是他的，连我妈的笑都是他的。我穿他穿剩的，吃他吃剩的。我妈说："你是姐姐，让着弟弟。"\n\n我一直让。让到考上大学那天，我爸蹲在门槛上抽了半包烟，说："女娃读那么多书干啥。"是我妈说了一句："让她去，兴许以后能帮衬弟弟。"我才来的。\n\n到了大学，我每天最早起。帮全宿舍打水、带饭、占座。辅导员夸我是"最本分的学生"。\n\n周晓棠是宿舍里最耀眼的那个人。她家里好，长得漂亮，男朋友苏哲是研究生。她有什么好东西都分给室友。有一次我感冒，她还给我买了药。\n\n但后来发生了一件事。', hook: '你每天帮别人打水带饭的时候，心里想的是什么？', choice: null },
+        { script: '周晓棠的桌上有一瓶洗面奶，牌子我认不得，但瓶子好看，味道也好闻。我用了一次。就一次。\n\n第二天她当着全宿舍的面问："谁动了我的洗面奶？"她没点名，但她的眼睛扫过来的时候，停在我脸上。她笑了一下，说："有些人啊，手别那么不干净。"\n\n我脸烧得厉害。是林小满站了出来。她说："晓棠，你也没证据，别这么说话。"她们俩因为这件事吵了一架，从此闹掰了。\n\n林小满选择相信我。她后来对我更好了，早上给我带热粥，晚上帮我叠被子。她说："招娣，你别往心里去。"\n\n我什么都没解释。我看着她俩闹掰，心里甚至有点痛快。', hook: '林小满为了你跟周晓棠闹掰。你心里那点痛快，是因为你赢了吗？', choice: { q: '周晓棠当众让你难堪之后，你做了什么？', opts: [{ t: '把这件事咽下去，继续当个"老实人"', f: 'swallow' }, { t: '在心里记下这笔账，等一个机会', f: 'remember' }] } },
+        { script: '去年夏天，我回了趟老家。弟弟十二岁，正是最皮的时候。那天他跟几个孩子去村后的水塘游泳。\n\n我也在。我在岸上洗衣服，远远看着。他游到深水区，开始扑腾。他的朋友李强在岸上喊："招娣姐！你弟不行了！"\n\n我抬起头，看见水面上有一只手在扑腾。\n\n我没动。我心里有个声音说：他没了，爸妈就只剩我了。他们就会看我了。\n\n我低下头，继续洗衣服。我告诉自己：我没听见。\n\n弟弟的尸体第二天才捞上来。我妈从那天起，再也没有正眼看过我。', hook: '你站在岸上那几分钟，到底在想什么？', choice: null },
+        { script: '弟弟死后，爸妈天天做噩梦。我回了趟老家，找了张婆。我问她："怎么让死人安生？"\n\n她看了我很久，说："你弟弟不安生，是因为他没成家。"\n\n我懂了。我跟我妈说：我去大城市上学，给弟弟找个"伴"。我妈第一次摸了摸我的头。\n\n张婆教了我一点东西。厌胜术——能让活人"丢魂"。我学了。\n\n我选中了周晓棠。她不是爱美吗？不是家里好吗？不是笑我吗？我弟弟在下面孤零零的，正好，配个冥婚。', hook: '你找的，到底是"冥婚对象"，还是"替死鬼"？', choice: { q: '最后一步，你做了什么？', opts: [{ t: '把厌胜术用到底，让周晓棠"丢魂"', f: 'full' }, { t: '在最后一刻收手，但已经来不及了', f: 'hesitate' }] } }
+      ],
+      aiDefend: ['我就是个农村来的，我什么都不敢做。', '晓棠出事那天，我在图书馆，有借阅记录。', '大家都夸我老实，我怎么可能害人？'],
+      aiAsk: ['苏哲，你为什么一直盯着我看？', '林小满，你说你见鬼了，那鬼长什么样？'] },
+    { id: 'lin', name: '林小满', emoji: '👩', info: '周晓棠的舍友，案发后自称"见鬼"，被同学认为精神出了问题', task: '找出是谁在害你，并证明你看到的"鬼"是真的。', taskType: 'accuse',
+      selfIntro: '我叫林小满。我是周晓棠的舍友。\n\n晓棠出事了。警察说是意外。可我总觉得哪里不对。\n\n最近我总在半夜醒来，床边站着个人影，湿漉漉的。我跟所有人说，所有人都说我疯了。\n\n我没疯。我只是不知道该怎么办。',
+      chapters: [
+        { script: '我叫林小满。跟周晓棠、招娣住一个宿舍，快两年了。\n\n晓棠是那种走到哪儿都发光的人。家里好，长得漂亮，性格也大方。\n\n招娣不一样。她是从农村考来的，话不多，但特别勤快。每天早上第一个起，帮全宿舍打水、带饭、占座。我胃不好，她每天早上给我带热粥。我熬夜复习，她帮我叠被子。我一直觉得，她是我在大学里最亲的人。\n\n那天晓棠打车出去，说去见男朋友苏哲。晚上没回来。\n\n第二天警察来了。他们说，晓棠在环城路上出事了。她把头伸出出租车窗外近十分钟，司机完全没察觉，然后被一辆大卡车撞飞了头。\n\n我不信这是意外。晓棠怕高。', hook: '一个人把头伸出窗外十分钟，司机怎么会完全没察觉？', choice: null },
+        { script: '晓棠和招娣闹矛盾，是因为一瓶洗面奶。\n\n晓棠当众问："谁动了我的洗面奶？"她没点名，但话里话外都在指招娣。我觉得晓棠太过分了。招娣平时那么老实，怎么可能偷用别人东西？\n\n我站出来帮招娣说了几句话。晓棠看了我一眼，没再说什么。但从那天起，我们俩就不说话了。两年的舍友，因为一瓶洗面奶，闹掰了。\n\n我不后悔。我相信招娣不是那种人。\n\n后来招娣对我更好了。她跟我说："小满，谢谢你相信我。"', hook: '你为了招娣，和周晓棠闹掰了。你确定你信对了吗？', choice: { q: '你和周晓棠闹掰之后，你做了什么？', opts: [{ t: '找机会跟晓棠和解，毕竟还是舍友', f: 'reconcile' }, { t: '算了，她那么说招娣，我不想理她', f: 'let_go' }] } },
+        { script: '晓棠死后，我总在半夜醒来。床边好像站着个人影，湿漉漉的，看不清脸。\n\n第二次，那个人影伸出手，在我枕头底下摸了一下。我第二天翻枕头，摸到了一片湿的纸符。\n\n我去派出所报了警。民警很耐心，但眼神里写着"这姑娘精神有问题"。辅导员带我去看了心理医生，诊断是"急性应激障碍"。\n\n所有人都说我是受刺激过度。可我知道那不是幻觉。那个人影出现的时候，我闻到了一股味道——水塘的腥味。\n\n还有一件事我没跟别人说。那个人影站在床边的时候，我听见她说话了。她说："小满，不是我。"', hook: '那个人影，到底是晓棠，还是别的什么人？', choice: null },
+        { script: '我把纸符拿去给一个懂行的老先生看。他脸色变了，说："这是厌胜术里的替身符。有人想让你替死。"\n\n我第一个想到的居然是招娣。可我不敢信。我为了她跟晓棠闹掰，我一直觉得她是我最亲的人。\n\n后来苏哲告诉我，招娣老家有个神婆。晓棠的鬼魂……她不是要害我，她是在提醒我。\n\n我想起晓棠死前看我的眼神。她那时候就想告诉我：小心招娣。\n\n可我没听懂。', hook: '晓棠死了，还在护着你。那个你为了她跟晓棠闹掰的人，又是谁？', choice: { q: '你选择？', opts: [{ t: '公开纸符，指认招娣', f: 'expose' }, { t: '先不声张，暗中收集更多证据', f: 'collect' }] } }
+      ],
+      aiDefend: ['我说的都是真的，我真的看见了。', '你们可以不信我，但那张纸符总不是我自己画的吧？', '我为了招娣跟晓棠闹掰了，我比谁都希望她是清白的。'],
+      aiAsk: ['招娣，我为了你跟晓棠闹掰，你到底有没有偷用她的东西？', '苏哲，你那天晚上到底在哪？'] },
+    { id: 'chen', name: '出租车司机 老陈', emoji: '🚕', info: '开出租二十年的老司机，案发时载着周晓棠', task: '证明自己不是凶手，你当时真的"什么都没看见"。', taskType: 'protect',
+      selfIntro: '我姓陈，开出租二十多年了。\n\n我没害人。我这辈子没害过人。我开二十年车，零事故。\n\n那天的事，我说了八百遍了。我真的没看见。我知道你们不信，可我真的没看见。',
+      chapters: [
+        { script: '我开出租二十年了。什么乘客没见过？零事故，一次都没有。\n\n那天下午，我在大学城门口接了个女学生。挺漂亮一姑娘，穿白裙子，上车还跟我说"师傅辛苦了"。\n\n她说去环城路，见男朋友。我应了一声，就上路了。\n\n开到一半，她说晕车，把车窗摇下来，把头伸出去吹风。我提醒了一句："姑娘，危险。"她说："没事，我透透气。"\n\n然后……我就不记得了。\n\n真的，我不是在推卸责任。我就是不记得了。等我回过神来，车停在路边，警察在敲我车窗。我什么都不知道。', hook: '你为什么会"不记得"？', choice: null },
+        { script: '警察问我："一个人把头伸出窗外近十分钟，你就没看见？"\n\n我说我真没看见。他们看我的眼神，像在看一个凶手。\n\n周晓棠的家人堵在出租车公司门口，举着牌子，上面写着"还我女儿"。她妈跪在地上哭，她爸指着我鼻子骂。\n\n后来我想起来一件事：那姑娘上车前，在校门口跟一个女生说了几句话。那个女生递给她一个塑料袋，里面好像有糖。\n\n我吃了那颗糖。是那姑娘给我的，说"师傅提提神"。\n\n现在想想，那颗糖……是不是有问题？\n\n还有，那天上午，有个男学生来找过我。他说他姓苏，是周晓棠的男朋友。他说："她最近精神不太好，你多看着点。"\n\n现在想想，他为什么不自己看着她？', hook: '那颗糖，到底是谁的？', choice: { q: '你想起来那颗糖之后，你决定？', opts: [{ t: '主动告诉警察"我吃了糖"', f: 'tell' }, { t: '先不说，怕越描越黑', f: 'hide' }] } },
+        { script: '警察调了监控，说那姑娘上车前跟她说话的那个女生，是她舍友，姓招。\n\n我托人打听到，姓招的女生，老家是出了名的"神婆村"。村里有个张婆，会些邪门歪道。\n\n我开始睡不着觉。一闭眼就看见那姑娘把头伸出窗外的样子。\n\n我去找了那个姓苏的男学生。我问他："你那天让我多看着点，你到底知道什么？"\n\n他看了我很久，说："我只是觉得她最近不对劲。"\n\n我说："你实话告诉我，你是不是跟她吵架了？"\n\n他没说话。他走了。', hook: '你开始怀疑，那天你"不记得"，是不是被人动了手脚。', choice: null },
+        { script: '我找了个算命的老头。他看了我的手相，又问了那天的事，说："你这是被迷魂了。有人给你下了东西，不伤命，但能让你视而不见。"\n\n我吓得一身冷汗。我开了二十年车，第一次觉得方向盘烫手。\n\n如果真是那个姓招的女生干的……她为什么要害自己的舍友？\n\n我要是知道，我拼了命也会拦着她。可我没看见。我真的没看见。', hook: '你差点成了帮凶，虽然你什么都不知道。', choice: { q: '你选择？', opts: [{ t: '说出"迷魂"的事，指认招娣', f: 'accuse' }, { t: '只说自己吃了糖，别的不提', f: 'partial' }] } }
+      ],
+      aiDefend: ['我真的什么都没看见，我开了二十年车，零事故。', '我吃了那颗糖，我怀疑糖有问题。', '我要是看见了，我怎么可能不拦？'],
+      aiAsk: ['招娣，你给晓棠的那颗糖，是什么糖？', '苏哲，你那天上午找我，到底想让我看什么？'] },
+    { id: 'liu', name: '卡车司机 大刘', emoji: '🚚', info: '跑长途的卡车司机，撞飞周晓棠头颅的人', task: '说出你看到的"不对劲"，证明那不是一场单纯的意外。', taskType: 'accuse',
+      selfIntro: '我叫大刘，跑长途的。\n\n我撞了那个姑娘。我认。但我不是故意的。\n\n我看见了不该看见的东西。我跟警察说了，他们不信。\n\n我不管你们信不信。我只说一遍。',
+      chapters: [
+        { script: '我跑长途的，从南到北，什么路没见过。那天在环城路上，我正常行驶。前面有辆出租车，速度不快。\n\n我正哼着歌，突然，一个东西从出租车窗口飞出来。我踩刹车，来不及了。\n\n后来才知道，那是个人头。一个女大学生的头。\n\n我吐了。不是吓的，是恶心。我跑了十几年长途，撞过野狗、撞过护栏，没撞过人。更没撞过人头。\n\n警察问我，那个头飞出来之前，有没有看到什么异常。\n\n我说，我看到出租车里好像有个人，在把头往窗外按。那个人不是司机。', hook: '你看到的那个"飞出来的东西"，有没有觉得哪里不对？', choice: null },
+        { script: '警察说不可能，车上只有司机和死者。可我明明看到了。\n\n还有，那个人的手……是白的，湿的。\n\n我没傻。我跑了十几年长途，什么没见过？可那只手……我到现在都记得。白得发青，湿漉漉的，像是刚从水里捞出来。\n\n还有一件事我没说。那个头飞出来的时候，我好像听见一声喊。很轻，像是从水底冒出来的。喊的是"不是我"。', hook: '你看到的那只"湿白的手"，是谁的？', choice: { q: '你决定怎么处理这个细节？', opts: [{ t: '坚持说"我看到了"，哪怕没人信', f: 'insist' }, { t: '算了，可能是看错了，别惹麻烦', f: 'drop' }] } },
+        { script: '我做了好几天噩梦。梦里有个湿漉漉的男孩，跟我说："姐姐的头，被抢走了。"\n\n我妈信佛，她说："你这是撞见不干净的东西了。"\n\n后来警察又找我，问我还记不记得什么细节。我想了想，说："那个出租车司机，脸色不对。像是……被什么东西迷了。"\n\n我不是瞎说。我老家有人被黄鼠狼迷过，就是那个眼神，直勾勾的，看着前面，其实什么都没看见。\n\n那个司机，就是那个眼神。', hook: '那个湿漉漉的男孩，为什么叫你"哥哥"？', choice: null },
+        { script: '我去庙里烧了香。庙里的和尚说，我那天"撞见"了不该看的东西。\n\n他说，有人用邪术把活人的魂"借"走了，那个女学生只是"壳子"。壳子出了事，魂还在。\n\n我听得头皮发麻。所以那个头……只是一个空壳？\n\n和尚说："你别管了。管多了，惹祸上身。"我嘴上应着，心里却没放下。我撞了人，我认。但我不想稀里糊涂地认。', hook: '如果那个女学生"魂还在"，她在哪？', choice: { q: '你选择？', opts: [{ t: '把"湿白的手"和"壳子"的事全说出来', f: 'all' }, { t: '只说"司机被迷了"，别的不提', f: 'partial' }] } }
+      ],
+      aiDefend: ['我撞了人，我认。但不是我害的。', '我真的看到车里有一双湿白的手，我没撒谎。', '我就是个开车的，我什么都不知道。'],
+      aiAsk: ['老陈，你那天是不是被下了什么东西？', '招娣，你们村是不是有个神婆？'] },
+    { id: 'su', name: '男友 苏哲', emoji: '🧑', info: '周晓棠的男朋友，研究生，案发后一直在追查真相', task: '找出杀害晓棠的真凶，让她死得明白。', taskType: 'accuse',
+      selfIntro: '我叫苏哲，是周晓棠的男朋友。\n\n我来这里，是为了查清楚她到底怎么死的。\n\n我知道你们可能会怀疑我。没关系。我只想说，我比你们任何人都想知道答案。\n\n晓棠死的那天，我本来是要去找她的。可是……我没去成。这是我这辈子最后悔的事。',
+      chapters: [
+        { script: '晓棠是我女朋友。我们在一起一年多了。\n\n她那天说来找我。我等了一下午，没等到。晚上接到电话，说她出事了。\n\n一个活生生的人，坐在出租车上，把头伸出窗外十分钟，然后被卡车撞飞了。我不信。\n\n晓棠怕高。她连过山车都不敢坐，宿舍上铺都是让我帮她铺的。她怎么可能自己把头伸出车窗？\n\n但我有一件事没跟警察说。\n\n那天下午，我其实不在实验室。我跟导师请了假，说身体不舒服。我本来想去找晓棠，给她一个惊喜。\n\n可我在校门口站了很久，最后没进去。\n\n因为三天前，晓棠跟我提了分手。', hook: '你信"意外"吗？', choice: null },
+        { script: '我开始查。晓棠跟我说过她们宿舍的事。她说有个叫招娣的舍友，特别用功，但总用别人的东西。\n\n但有一次招娣用了她的洗面奶被当众揭穿，招娣看晓棠的眼神……晓棠说："像要吃人。"\n\n我去找招娣。她穿着朴素的T恤，给我倒了杯水，说："晓棠的事，我也很难过。"她哭得很伤心。\n\n可我发现一件事：她给我倒水的杯子，是晓棠的。杯子上印着一个小猫，是晓棠最喜欢的那只。\n\n晓棠才死了三天。\n\n但我也不是干干净净的。晓棠死前三天，给我发过一条消息："招娣今天给了我一颗糖，说是她老家带来的，让我尝尝。味道有点怪。"\n\n我当时在写论文，没回。', hook: '她为什么用晓棠的杯子给你倒水？', choice: { q: '你去宿舍找招娣之后，你做了什么？', opts: [{ t: '继续暗中调查招娣的底细', f: 'investigate' }, { t: '先报警，让警察去查', f: 'report' }] } },
+        { script: '我查到了招娣的老家。她有个弟弟，去年夏天溺死了。村里人说，弟弟死的那天，招娣也在水塘边。\n\n有人说，弟弟的朋友喊她救人，她没应。\n\n弟弟死后，她爸妈天天做噩梦。她就说，来大城市给弟弟找个"对象"。\n\n"对象"是什么意思？我一开始没懂。后来懂了。\n\n还有，我那天去出租车公司找过老陈。我问他："师傅，你今天下午是不是要拉一个穿白裙子的女生？"\n\n他问我是谁。我说我是她男朋友。他说："她最近精神不太好。"\n\n那是我编的。我根本没说过她精神不好。我只是想让他多看她一眼。\n\n可我没想到，这句话后来会变成他的"证词"。', hook: '招娣来大城市，到底是为了上学，还是为了别的？', choice: null },
+        { script: '我找到了她们村的神婆张婆。张婆一开始不肯说。我问了很久，她才说："招娣学了我的东西。厌胜术。"\n\n厌胜术能让人"丢魂"。丢魂的人，自己做什么都不知道。\n\n晓棠把头伸出窗外的时候，她"丢魂"了。\n\n张婆说："她说，她找到了一个好人家。"\n\n"好人家"——她说的是冥婚。\n\n我知道我也有问题。我瞒了警察两件事。第一，我那天下午没去实验室。第二，我给老陈说了那句"她精神不太好"。\n\n我不是凶手。但我可能间接害了晓棠。', hook: '"好人家"——她说的是冥婚。', choice: { q: '你选择？', opts: [{ t: '把张婆的证言公开，直接指认招娣', f: 'expose' }, { t: '先不说，等招娣自己露出马脚', f: 'wait' }] } }
+      ],
+      aiDefend: ['我是来查真相的，不是来被怀疑的。', '晓棠死了，我比谁都想找出凶手。', '我承认我那天没去实验室，但我不是凶手。'],
+      aiAsk: ['招娣，你弟弟是怎么死的？', '老陈，你那天上午是不是见过我？'] },
+    { id: 'zhang', name: '神婆 张婆', emoji: '🧙', info: '招娣老家的神婆，村里红白喜事都找她', task: '阻止招娣继续造孽，但别把自己搭进去。', taskType: 'accuse',
+      selfIntro: '我是张婆。招娣她们村的。\n\n我做了几十年神婆，什么没见过？可招娣这丫头……我是真没想到。\n\n她小时候常来我这儿，乖得很。她弟弟淹死以后，她来找我，问我怎么让死人安生。\n\n我教了她一点皮毛。我真不知道她会拿去害人。',
+      chapters: [
+        { script: '我是招娣她们村的神婆。谁家娶媳妇、谁家办丧事，都来找我。\n\n招娣小时候常来我这儿玩。她乖，也聪明，就是命不好。她家重男轻女，全村都知道。她弟弟出生后，她就被丢在一边了。\n\n她读书争气，考上了大学。村里人都说"金凤凰飞出去了"。我以为她走了，就不会回来了。\n\n可她回来了。去年夏天，她弟弟淹死了。\n\n她弟弟死的那天，我也在村里。我听见有人喊"招娣姐"，也听见水声。但我没去。那是别人家的事。', hook: '你觉得招娣走了，会回来吗？', choice: null },
+        { script: '她来找我，问我："怎么让死人安生？"\n\n我问她，弟弟是怎么死的。她没说话。我又问了一遍。她说："我没听见。"\n\n我看她的眼神，就知道事情不对。我教了她一点皮毛，想让她心里有个寄托。我教她念往生咒，教她烧纸钱。\n\n我没想到，她学了去害人。\n\n后来我才知道，她从一本旧书里翻到了"厌胜术"那一页。她没问我，自己学了。\n\n她走的时候，还问了我一个问题。她问："张婆，冥婚是不是得找个活人？"\n\n我当时没多想，说："胡说，冥婚是给死人配的。"\n\n她笑了笑，说："哦。"', hook: '你教她的是"寄托"，她学去的又是什么？', choice: { q: '你教她厌胜术的时候，你察觉到什么了吗？', opts: [{ t: '察觉到了，但没忍心戳破', f: 'notice' }, { t: '没多想，以为她只是想超度弟弟', f: 'ignore' }] } },
+        { script: '她弟弟死后，她爸妈天天做噩梦。说弟弟浑身湿透站在床边，说："姐姐没救我。"\n\n我替他们做了场法事。法事上，我看到她弟弟的鬼魂。他指着招娣，不说话。\n\n招娣跪在灵前，哭得很伤心。可我看得出来，她哭的不是弟弟。她哭的是她自己。\n\n法事做完，她弟弟的鬼魂没走。他一直跟着招娣。我知道他想说什么。他想说：姐姐，你为什么不来救我。', hook: '她弟弟的鬼魂指着她，是什么意思？', choice: null },
+        { script: '前段时间，招娣又来找我。她说她在城里"找到了一个好人家"，要给弟弟配冥婚。\n\n我问她是谁家的姑娘。她不说。我骂她造孽。\n\n她走了。我算了算，她说的"好人家"，是个刚死不久的姑娘。可那个姑娘，是被她害死的。\n\n我做了这么多年神婆，见过活人配阴婚的，见过死人配阴婚的，没见过活人害死再配阴婚的。\n\n她弟弟的鬼魂还在。他一直在。只是他现在不指着招娣了。他看着那个姑娘。', hook: '冥婚，是给死人配的。她给弟弟配的，是活人。', choice: { q: '你选择？', opts: [{ t: '把厌胜术的事全说出来', f: 'confess' }, { t: '只说她"问过冥婚"，别的不提', f: 'partial' }] } }
+      ],
+      aiDefend: ['我就是个乡下神婆，我什么都不知道。', '我教她的都是正经法事，谁知道她拿去害人？', '你们要抓就抓她，别抓我。'],
+      aiAsk: ['招娣，你弟弟的鬼魂指着你，你怎么解释？', '苏哲，你那天来法事上，到底在看什么？'] }
+  ],
+
+  /* ==========================================================
+     推理选择题：每章一个，选对方向加隐藏分
+     ========================================================== */
+  reasoning: [
+    { q: '司机为什么近十分钟没看见？', opts: [
+      { t: '他开车走神了，失职', f: 'neglect', score: 0 },
+      { t: '他可能被药物或别的东西影响了', f: 'drugged', score: 15 }
+    ] },
+    { q: '林小满的"见鬼"，你怎么看？', opts: [
+      { t: '她精神出了问题，产生了幻觉', f: 'mental', score: 0 },
+      { t: '有人在装神弄鬼，故意害她', f: 'targeted', score: 15 }
+    ] },
+    { q: '苏哲包裹里的聊天截图说明什么？', opts: [
+      { t: '苏哲和招娣有私人恩怨', f: 'conflict', score: 0 },
+      { t: '苏哲在追查招娣，他不是凶手', f: 'investigating', score: 15 }
+    ] },
+    { q: '张婆的话让你联想到什么？', opts: [
+      { t: '张婆教了招娣邪术', f: 'taught', score: 0 },
+      { t: '招娣要给弟弟配冥婚', f: 'ghost_marriage', score: 15 }
+    ] },
+    { q: '招娣的弟弟到底是怎么死的？', opts: [
+      { t: '意外溺亡，招娣不在场', f: 'accident', score: 0 },
+      { t: '招娣在场，但见死不救', f: 'negligence', score: 15 }
+    ] }
+  ],
+
+  /* ==========================================================
+     线索：更隐蔽，指向性更模糊
+     ========================================================== */
+  locations: [
+    [
+      { id: 'taxi', name: '出租车公司', icon: '🚕', desc: '城东的出租车公司，院子里停着几辆旧车。调度室的灯还亮着。',
+        entries: [
+          { id: 'dispatch', icon: '📋', name: '问调度员', type: 'dialogue', lines: [{ spk: '你', txt: '那天周晓棠坐的那辆车，是陈师傅开的？' }, { spk: '调度员', txt: '是老陈。他开了二十年了，零事故。那天回来的时候，脸白得跟纸一样。' }, { spk: '你', txt: '他说他什么都没看见。' }, { spk: '调度员', txt: '（沉默了一下）老陈这人，我了解。他要是看见了，拼了命也会拦。可他那天……他自己都说不清楚。' }], clue: { type: '证人证言', text: '出租车调度员："老陈这人，我了解。他要是看见了，拼了命也会拦。"', cred: 'mid' } },
+          { id: 'gps', icon: '📍', name: '查行车轨迹', type: 'clue', text: 'GPS 轨迹：案发时段车辆匀速行驶，无急刹、无变道。司机行为异常冷静——冷静得不像一个正常司机。', clue: { type: '电子数据', text: '出租车 GPS 轨迹：案发时段车辆匀速行驶，无急刹、无变道。司机行为异常冷静。', cred: 'high' } }
+        ] },
+      { id: 'scene', name: '事故现场', icon: '🛣️', desc: '环城快速路，警戒线还没撤。地上有一道很长的刹车印。',
+        entries: [
+          { id: 'brake', icon: '🛞', name: '看刹车印', type: 'clue', text: '刹车印是大刘的卡车留下的。长二十三米。如果出租车早十秒停下或变道，周晓棠可能不会死。', clue: { type: '物证', text: '卡车刹车印长二十三米。如果出租车早十秒停下或变道，周晓棠可能不会死。', cred: 'mid' } },
+          { id: 'sugar', icon: '🍬', name: '翻路边的排水沟', type: 'clue', text: '排水沟里有一张揉皱的糖纸。糖果品牌很普通，但糖纸上残留着淡淡的苦味。', clue: { type: '物证', text: '事故现场排水沟里发现一张揉皱的糖纸，残留淡淡苦味。', cred: 'high' } }
+        ] },
+      { id: 'hospital', name: '医院太平间', icon: '🏥', desc: '太平间很冷。周晓棠的遗体还停在这里。',
+        entries: [
+          { id: 'family', icon: '👨', name: '和周晓棠的父亲说话', type: 'dialogue', lines: [{ spk: '周父', txt: '我女儿怕高。她连过山车都不敢坐。她不可能自己把头伸出车窗。' }, { spk: '周父', txt: '那个司机，他肯定看见了。他为什么不救她？' }, { spk: '你', txt: '法医说，她血液里有曼陀罗成分。' }, { spk: '周父', txt: '（愣住）什么？谁给她下的？' }], clue: { type: '证人证言', text: '周父："我女儿怕高，她不可能自己把头伸出车窗。"', cred: 'high' } },
+          { id: 'autopsy', icon: '🔬', name: '看尸检报告', type: 'clue', text: '法医报告：死者血液中含微量曼陀罗成分，可致幻、致意识模糊。', clue: { type: '鉴定意见', text: '法医报告：死者血液中含微量曼陀罗成分，可致幻、致意识模糊。', cred: 'high' } }
+        ] },
+      { id: 'dormgate', name: '宿舍楼下', icon: '🏢', desc: '女生宿舍楼下。宿管阿姨在门口织毛衣。',
+        entries: [
+          { id: 'guard', icon: '👵', name: '和宿管阿姨说话', type: 'dialogue', lines: [{ spk: '宿管阿姨', txt: '那天下午，有个男的在楼下站了好久。高高瘦瘦的，戴眼镜。' }, { spk: '你', txt: '是苏哲吗？' }, { spk: '宿管阿姨', txt: '好像是。他站了快一个小时，也没上去。后来就走了。' }], clue: { type: '证人证言', text: '宿管阿姨：案发当天下午，苏哲在宿舍楼下站了近一个小时，没有上楼。', cred: 'mid' } },
+          { id: 'delete', icon: '📱', name: '查苏哲手机删除记录', type: 'clue', text: '技术恢复：案发当天苏哲删除三条聊天记录。部分恢复内容："你到底给她吃了什么？""我没想到会这样。"', clue: { type: '电子数据', text: '苏哲案发当天删除三条聊天记录，恢复内容："你到底给她吃了什么？""我没想到会这样。"', cred: 'mid' } }
+        ] }
+    ],
+    [
+      { id: 'dorm', name: '周晓棠的宿舍', icon: '🏠', desc: '宿舍里很安静。周晓棠的床铺还保持着原样，招娣在阳台上晾衣服。',
+        entries: [
+          { id: 'linbed', icon: '🛏️', name: '检查林小满的床', type: 'dialogue', lines: [{ spk: '林小满', txt: '（声音发抖）就在这儿。那个人影就站在这儿。我看不清她的脸。' }, { spk: '你', txt: '你确定不是幻觉？' }, { spk: '林小满', txt: '我没疯！你摸摸这个。' }, { spk: '你', txt: '（接过纸符）湿的。有股味道。' }, { spk: '林小满', txt: '水塘的腥味。我老家门口有口塘。我小时候掉进去过。' }], clue: { type: '物证', text: '林小满枕头下发现一片湿纸符，有淡淡的水塘腥味。', cred: 'high' } },
+          { id: 'zhaodiside', icon: '👀', name: '观察招娣', type: 'clue', text: '招娣在阳台晾衣服。她动作很慢，一件一件地抖开、挂好。晾完衣服后，她在阳台站了很久，看着楼下。', clue: { type: '观察', text: '招娣晾完衣服后，在阳台站了很久，看着楼下。', cred: 'low' } }
+        ] },
+      { id: 'office', name: '辅导员办公室', icon: '📚', desc: '辅导员在整理文件。桌上堆着学生档案。',
+        entries: [
+          { id: 'note', icon: '📓', name: '看辅导员工作笔记', type: 'clue', text: '笔记本上写："林小满疑似应激障碍"，旁边小字："苏哲最近常来找她，不知道在说什么。"', clue: { type: '书证', text: '辅导员笔记："林小满疑似应激障碍"，旁边小字："苏哲最近常来找她。"', cred: 'mid' } },
+          { id: 'suvisit', icon: '🚶', name: '问苏哲来干什么', type: 'dialogue', lines: [{ spk: '辅导员', txt: '苏哲来找过小满几次。说是关心她。' }, { spk: '你', txt: '他们聊了什么？' }, { spk: '辅导员', txt: '不清楚。不过有一次，我听到苏哲说"你不能什么都不说"。' }], clue: { type: '证人证言', text: '辅导员：苏哲对林小满说"你不能什么都不说"。', cred: 'mid' } }
+        ] },
+      { id: 'psych', name: '心理咨询室', icon: '🛋️', desc: '心理咨询师正在整理档案。',
+        entries: [
+          { id: 'report', icon: '📄', name: '看林小满咨询记录', type: 'clue', text: '咨询记录："患者反复陈述床边有人影，有明确触觉和嗅觉体验，不符合典型幻觉特征。"', clue: { type: '书证', text: '心理咨询记录：林小满的陈述"不符合典型幻觉特征"。', cred: 'high' } }
+        ] },
+      { id: 'lab', name: '苏哲的实验室', icon: '🔬', desc: '实验室里没人。苏哲的工位很干净。',
+        entries: [
+          { id: 'notebook', icon: '📓', name: '翻苏哲的笔记本', type: 'clue', text: '笔记本里夹着一张纸条，字迹潦草："招娣的弟弟，去年夏天。村里人说，她当时在岸边。"', clue: { type: '书证', text: '苏哲笔记本中夹着纸条："招娣的弟弟去年夏天溺亡，她当时在岸边。"', cred: 'mid' } },
+          { id: 'search', icon: '🔍', name: '查苏哲搜索记录', type: 'clue', text: '搜索记录："厌胜术""曼陀罗 中毒 症状""如何判断一个人是否被下药"。', clue: { type: '电子数据', text: '苏哲搜索记录："厌胜术""曼陀罗 中毒 症状""如何判断一个人是否被下药"。', cred: 'high' } }
+        ] }
+    ],
+    [
+      { id: 'search1', name: '周晓棠宿舍（搜查）', icon: '🔍', desc: '警方申请了搜查令。宿舍里只有你和几位调查人员。',
+        entries: [
+          { id: 'bed', icon: '🛏️', name: '翻查宿舍床铺', type: 'clue', text: '在靠窗的床铺夹层里，发现一本旧笔记本。翻到最后一页，夹着一张纸条："厌胜术·替身符：取替身之物，书符于上，置于枕下，七日内魂自离。"', clue: { type: '书证', text: '宿舍床铺夹层中发现手抄的"厌胜术·替身符"说明。', cred: 'high' } },
+          { id: 'desk', icon: '📚', name: '翻查书桌', type: 'clue', text: '一本《古代民俗考》"冥婚"章节被折角，批注："女，十八至二十二，貌端。"', clue: { type: '书证', text: '《古代民俗考》中"冥婚"章节被折角，批注写有"女，十八至二十二，貌端"。', cred: 'high' } }
+        ] },
+      { id: 'search2', name: '衣柜与杂物', icon: '👗', desc: '衣柜整理得很整齐，衣服叠得一丝不苟。',
+        entries: [
+          { id: 'closet', icon: '👗', name: '翻衣柜底层', type: 'clue', text: '布袋里是晒干的草叶，淡淡的苦味。经辨认，是曼陀罗的干叶。', clue: { type: '物证', text: '衣柜底层布袋中，发现晒干的曼陀罗叶。', cred: 'high' } },
+          { id: 'cup', icon: '🥤', name: '检查桌上的杯子', type: 'clue', text: '杯底有一圈淡淡的黄色痕迹，与林小满枕下纸符材质相同。', clue: { type: '物证', text: '桌上杯子杯底发现与纸符同源的灼烧痕迹。', cred: 'high' } }
+        ] },
+      { id: 'door', name: '楼道与门禁', icon: '🚪', desc: '楼道监控对着宿舍门口。宿管室有门禁刷卡记录。',
+        entries: [
+          { id: 'linbox', icon: '🗄️', name: '林小满床头柜', type: 'clue', text: '抽屉深处有苏哲字迹的纸条："小满，离招娣远点。她不对劲。"', clue: { type: '书证', text: '林小满床头柜深处发现苏哲写的纸条："离招娣远点。她不对劲。"', cred: 'mid' } },
+          { id: 'doorlog', icon: '📋', name: '宿舍门禁记录', type: 'clue', text: '案发前一天 21:47 苏哲的校园卡刷开宿舍楼门禁，22:15 离开。', clue: { type: '电子数据', text: '宿舍门禁记录：案发前一天晚上，苏哲的校园卡刷开过宿舍楼门禁。', cred: 'mid' } }
+        ] },
+      { id: 'pkg', name: '快递驿站', icon: '📦', desc: '宿舍楼下的快递驿站。架子上堆满了包裹。',
+        entries: [
+          { id: 'supkg', icon: '📦', name: '苏哲寄存的包裹', type: 'clue', text: '一叠打印的聊天截图，全是苏哲和招娣的对话。最后一条："你到底给晓棠吃了什么？"', clue: { type: '电子数据', text: '苏哲寄存的包裹中，有他和招娣的聊天截图。最后一条："你到底给晓棠吃了什么？"', cred: 'high' } },
+          { id: 'letter', icon: '✉️', name: '一封没寄出的信', type: 'clue', text: '信封上写着"张婆亲启"，未贴邮票。信纸里只有一句话："她不肯收手。"', clue: { type: '书证', text: '快递驿站发现一封未寄出的信，收件人张婆，内容："她不肯收手。"', cred: 'mid' } }
+        ] }
+    ],
+    [
+      { id: 'ask_zhaodi', name: '审讯室 · 招娣', icon: '👧', desc: '招娣坐在对面，手放在膝盖上，很安静。',
+        entries: [
+          { id: 'zd1', icon: '🗣️', name: '问"弟弟"', type: 'dialogue', lines: [{ spk: '你', txt: '招娣，你弟弟是怎么死的？' }, { spk: '招娣', txt: '（低头）淹死的。' }, { spk: '你', txt: '当时你在哪？' }, { spk: '招娣', txt: '（沉默很久）……我不记得了。' }, { spk: '你', txt: '有人说你在岸边。' }, { spk: '招娣', txt: '（突然抬头）谁说的？谁看见了？' }], clue: { type: '证人证言', text: '招娣被问及弟弟溺亡时先说不记得，被追问后反问"谁看见了"。', cred: 'mid' } }
+        ] },
+      { id: 'ask_su', name: '审讯室 · 苏哲', icon: '🧑', desc: '苏哲比上次见面瘦了一圈。',
+        entries: [
+          { id: 'su1', icon: '🗣️', name: '问"那天下午"', type: 'dialogue', lines: [{ spk: '你', txt: '案发当天下午，你到底在哪？' }, { spk: '苏哲', txt: '（沉默）在校门口。' }, { spk: '你', txt: '为什么不进去？' }, { spk: '苏哲', txt: '因为三天前她跟我提了分手。我不知道该怎么面对她。' }, { spk: '你', txt: '你给老陈说过"她精神不太好"？' }, { spk: '苏哲', txt: '（愣住）……我说过。我当时只是想让老陈多看她一眼。' }], clue: { type: '证人证言', text: '苏哲承认案发当天下午在校门口没进去，也承认给老陈说过"她精神不太好"。', cred: 'mid' } }
+        ] },
+      { id: 'ask_zhang', name: '审讯室 · 张婆', icon: '🧙', desc: '张婆被带到城里来问话，手里还攥着一串佛珠。',
+        entries: [
+          { id: 'zh1', icon: '🗣️', name: '问"厌胜术"', type: 'dialogue', lines: [{ spk: '你', txt: '张婆，招娣跟你学过什么？' }, { spk: '张婆', txt: '（叹气）她问我怎么让死人安生。我教了她一点皮毛。' }, { spk: '你', txt: '厌胜术呢？' }, { spk: '张婆', txt: '（脸色变了）你们怎么知道？……她自己从旧书里翻到的。我骂过她，让她别碰。' }, { spk: '你', txt: '她说要给弟弟配冥婚？' }, { spk: '张婆', txt: '（沉默）她说她找到了一个好人家。可那个好人家，是被她害死的。' }], clue: { type: '证人证言', text: '张婆证言：招娣自学厌胜术，目标是给弟弟"配冥婚"。', cred: 'high' } }
+        ] },
+      { id: 'ask_liu', name: '审讯室 · 大刘', icon: '🚚', desc: '大刘坐在椅子上，手不停地搓。',
+        entries: [
+          { id: 'liu1', icon: '🗣️', name: '问"湿白的手"', type: 'dialogue', lines: [{ spk: '你', txt: '大刘，你说你看到了一双湿白的手？' }, { spk: '大刘', txt: '（用力点头）对。白得发青，湿漉漉的。把那个姑娘的头往窗外按。' }, { spk: '你', txt: '按？不是她主动伸出去的？' }, { spk: '大刘', txt: '不是。我跑了十几年长途，这点眼力还有。是有什么东西在按她。' }], clue: { type: '证人证言', text: '大刘：不是周晓棠主动把头伸出去，是有什么东西在"按"她。', cred: 'high' } }
+        ] }
+    ]
+  ],
+  culprit: 'zhaodi',
+  endings: {
+    zhaodi: { title: '指认正确 · 真凶归位', tone: 'ok', text: '你指认了招娣。\n\n当张婆的证言、床铺下的厌胜术纸条、衣柜里的曼陀罗叶、杯底的灼痕，一件件摆在她面前时，招娣没有否认。她只是问了一句："我弟弟现在安生了吗？"\n\n没有人回答她。\n\n周晓棠的鬼魂从林小满的床边消失了。林小满说，她最后一次见到那个湿漉漉的人影，是在招娣被带走的那天晚上。人影站在门口，冲她点了点头，然后就散了。' },
+    chen: { title: '部分正确 · 执行者落网', tone: 'partial', text: '你指认了老陈。\n\n老陈确实是那个握着方向盘的人。他吃了那颗糖，他什么也没看见，他差点成了帮凶。\n\n但他不是那个在糖里下药的人。\n\n真正的凶手——招娣——坐在旁边，安安静静地，一句话也没说。\n\n老陈被带走的时候，回头看了招娣一眼。他说："你为什么要害她？"招娣没有回答。\n\n这个案子里，有一个人被抓住了。但真相，还留在那间宿舍里。' },
+    su: { title: '指认有误 · 沉默的代价', tone: 'wrong', text: '你指认了苏哲。\n\n他确实隐瞒了。他那天下午没去实验室，他给老陈说了"她精神不太好"，他删了聊天记录。他的沉默，让真相迟到了。\n\n但他不是那个下药的人。\n\n真正的凶手坐在旁边，安安静静地，看着苏哲被带走。\n\n苏哲被带走的时候，没有辩解。他只是说了一句："我知道我不是凶手。但我也没救得了她。"\n\n这个案子里，沉默是一种罪。但沉默不是唯一的罪。' },
+    lin: { title: '指认有误 · 另一个受害者', tone: 'wrong', text: '你指认了林小满。\n\n她确实"见鬼"了。她确实报了警。她确实看起来不太正常。\n\n但她不是凶手。她也是被招娣下了替身符的人。她"见鬼"，是因为周晓棠的鬼魂在试图保护她。\n\n真正的凶手坐在旁边，看着林小满被带走，一句话也没说。\n\n林小满被带走的时候，一直回头看着招娣。她说："我为了你跟她闹掰，你为什么要这么对我？"\n\n招娣没有回答。' },
+    liu: { title: '指认有误 · 目击者不是凶手', tone: 'wrong', text: '你指认了大刘。\n\n他确实撞了周晓棠的头。他确实在场。他确实看到了那双湿白的手。\n\n但他不是那个让周晓棠把头伸出车窗的人。他是唯一一个说实话的人。\n\n真正的凶手坐在旁边，看着大刘被带走，一句话也没说。\n\n大刘被带走的时候，一直在喊："我看到了！我真的看到了！那双湿白的手！"\n\n没有人听他。' },
+    zhang: { title: '指认有误 · 教了皮毛，没教害人', tone: 'wrong', text: '你指认了张婆。\n\n她确实教了招娣厌胜术。她确实知道冥婚的事。她确实没有及时阻止。\n\n但她不是那个下药的人。她教的是"让死人安生"，招娣拿去做了"让活人替死"。\n\n真正的凶手坐在旁边，看着张婆被带走，一句话也没说。\n\n张婆被带走的时候，一直在念往生咒。她念的不是给周晓棠的。她念的是给招娣的。' }
+  },
+  truth: '招娣从小在重男轻女的家庭长大，自卑压抑。弟弟溺亡时她见死不救，导致弟弟化为水鬼向父母告状。她为了赎罪（也是为了继续获得家人关注），决定给弟弟配冥婚。\n\n她选中了家庭好、性格开朗的周晓棠。她在周晓棠的糖里下了曼陀罗，又在宿舍用了厌胜术，让周晓棠"丢魂"。周晓棠在出租车上丢魂后把头伸出窗外，司机老陈也被招娣提前准备好的"加料"糖果迷了魂，所以视而不见。\n\n林小满也被招娣下了替身符。周晓棠的鬼魂其实一直在保护林小满，试图提醒她。但林小满以为那是"闹鬼"，报了警。\n\n苏哲在这件事里并不干净。他案发当天下午没去实验室，在校门口站了很久。他给老陈说过"她精神不太好"，这句话后来被老陈当成了"证词"。他隐瞒了这些，是因为他怕自己成为嫌疑人。他不是凶手，但他的隐瞒让真相迟到了。',
+  roleTruth: {
+    '招娣': '真正的凶手。表面老实勤奋，实际因自卑与嫉妒，用厌胜术和药物杀害周晓棠，意图配冥婚。她弟弟的死，也是她见死不救。',
+    '林小满': '第二受害者。她为了招娣跟周晓棠闹掰，一直相信招娣是被冤枉的。她被招娣下了替身符，周晓棠的鬼魂一直在试图保护她。',
+    '出租车司机 老陈': '无辜者。被招娣通过糖果下药，案发时处于"丢魂"状态。他不是凶手，但差点成了帮凶。',
+    '卡车司机 大刘': '关键目击者。他看到了"湿白的手"，那是周晓棠的鬼魂在试图阻止招娣。',
+    '男友 苏哲': '调查者，但不是完全干净。他案发当天下午没去实验室，给老陈说过"她精神不太好"，这句话间接干扰了调查。',
+    '神婆 张婆': '知情者。教了招娣厌胜术的皮毛，但没想到她会拿去害人。'
+  },
+  twists: [
+    { title: '反转一 · 司机不是凶手', text: '老陈确实什么都没看见。他被招娣通过糖果下了曼陀罗，处于"丢魂"状态。' },
+    { title: '反转二 · 林小满不是被鬼缠', text: '林小满"见鬼"，其实是招娣给她下了替身符。周晓棠的鬼魂一直在试图保护她。' },
+    { title: '反转三 · 招娣不是老实女孩', text: '全村夸的"金凤凰"，每天帮人打水带饭的"最本分学生"，才是真正的凶手。' },
+    { title: '反转四 · 弟弟的死不是意外', text: '招娣弟弟溺亡时，她就在岸上。弟弟的朋友喊她救人，她没应。' },
+    { title: '反转五 · 她来大城市的目的', text: '招娣来大城市不是为了上学，是为了给弟弟找一个"好人家"的姑娘配冥婚。' },
+    { title: '反转六 · 她为凶手失去了朋友', text: '林小满为了招娣跟周晓棠闹掰。她不知道招娣偷了东西，她以为招娣是被冤枉的。' },
+    { title: '反转七 · 苏哲不是清白的', text: '苏哲不是凶手，但他隐瞒了关键信息。他的沉默让真相迟到了。' }
+  ],
+  laws: [
+    '《宪法》第三十八条：中华人民共和国公民的人格尊严不受侵犯。',
+    '《刑法》第二百三十二条：故意杀人的，处死刑、无期徒刑或者十年以上有期徒刑。',
+    '《刑法》第三百条：利用迷信蒙骗他人，致人重伤、死亡的，依照故意杀人罪定罪处罚。',
+    '以"冥婚"为名故意杀害他人，是故意杀人罪，不因任何"习俗"或"迷信"而减轻罪责。'
+  ],
+  monologue: '我到现在也不觉得我做错了什么。\n\n你们说周晓棠无辜，她当然无辜。可我不无辜吗？我七岁就开始让，让了十几年。我让出了鸡蛋，让出了新衣服，让出了我妈的笑。我让到连弟弟掉进水里，我都不敢去救——因为我怕我救了，他们就更看不见我了。\n\n我弟弟死了，我爸妈天天做噩梦。他们梦见他浑身湿透站在床边，说"姐姐没救我"。可他们有没有梦见过我？\n\n我找张婆，我学厌胜术，我给周晓棠下药。你们说我恶毒。可你们知道我站在岸上那几分钟有多冷吗？我冷到骨头里去了。我只是想让我妈再摸一次我的头。\n\n周晓棠有那么多东西，分我一点怎么了？我只要她一个名字，给她配个冥婚，我弟弟就能安生，我妈就能看我一眼。这过分吗？\n\n我不后悔。我只是觉得，这个世界从来就没给我过别的选择。',
+  elevation: '这个案子里，没有一个人是干干净净的。\n\n招娣有罪。她用迷信和药物剥夺了另一个女孩的生命，这是故意杀人，法律不会因为她的出身而减轻一分。\n\n但招娣的罪，不是从她下药那天开始的。是从她七岁那年，家里把鸡蛋递给弟弟的时候开始的。是从她站在岸上，看着弟弟溺水，心里想"他没了他们就会看我了"的时候开始的。\n\n重男轻女不是"传统"，是一种持续性的、代际传递的权利侵害。它侵害的是女孩的人格尊严、平等发展权，以及一个人最基本的——被看见的权利。\n\n但法律的回答很冷静：原生家庭的不幸，不能成为伤害他人的理由。一个人在深渊里，可以选择往上爬，也可以选择把别人也拽下去。招娣选了后者。\n\n苏哲也不是清白的。他不是凶手，但他隐瞒了关键信息。他的沉默，和招娣的"我没听见"，本质上是一样的：明明可以开口，却选择了不说。\n\n如果当年有人在她站在岸上的时候，拉她一把；如果当年有人在她被当众羞辱的时候，替她说一句话——周晓棠可能还活着。\n\n法律惩罚罪恶，但法律也提醒我们：每一个被忽视的孩子，都可能长成下一个加害者。'
+};
+
+/* ============================================================
+   状态
+   ============================================================ */
+var G = {
+  isHost: false, peer: null, roomCode: '', connToHost: null, clientConns: [],
+  peerReady: false, peerError: false, peerLoading: false,
+  screen: 'lobby', players: [], chapter: 0,
+  publicClues: [], chat: [], votes: {}, result: null,
+  myCharIdx: null, mySelectedLocs: {}, myVisited: {}, myExplored: {},
+  myCurrentLoc: null, myEntryResult: '', myPrivateClues: [], myChoices: {},
+  myReasoning: {}, mySelfDone: false, aiTimers: []
+};
+
+function charById(id){ for(var i=0;i<DATA.chars.length;i++){ if(DATA.chars[i].id===id) return DATA.chars[i]; } return null; }
+function charName(id){ var c=charById(id); return c?c.name:'未知'; }
+function clearTimers(){ for(var i=0;i<G.aiTimers.length;i++){ clearTimeout(G.aiTimers[i]); } G.aiTimers = []; }
+function myPlayer(){ if(G.isHost){ for(var i=0;i<G.players.length;i++){ if(G.players[i].peerId==='host') return G.players[i]; } } return null; }
+
+/* ============================================================
+   联机
+   ============================================================ */
+function loadPeerLib(cb){
+  if(G.peerReady){ cb(); return; }
+  if(G.peerLoading){ var t = setInterval(function(){ if(G.peerReady||G.peerError){ clearInterval(t); if(G.peerReady) cb(); } }, 200); return; }
+  G.peerLoading = true;
+  var s = document.createElement('script');
+  s.src = 'https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js';
+  s.onload = function(){ G.peerReady = true; render(); if(cb) cb(); };
+  s.onerror = function(){ G.peerError = true; G.peerLoading = false; render(); };
+  document.head.appendChild(s);
+}
+function createRoom(){
+  loadPeerLib(function(){
+    if(G.peer) return;
+    try{
+      G.peer = new Peer(undefined, { debug: 1 });
+      G.peer.on('open', function(id){
+        G.isHost = true; G.roomCode = id;
+        G.players = [{ name: '房主', charIdx: null, isBot: false, peerId: 'host', selectedLocs: {}, visited: {}, explored: {}, currentLoc: null, entryResult: '', privateClues: [], choices: {}, reasoning: {}, selfDone: false }];
+        G.screen = 'room'; render();
+      });
+      G.peer.on('connection', function(conn){
+        G.clientConns.push(conn);
+        conn.on('data', function(d){ handleClientMsg(conn, d); });
+        conn.on('close', function(){ G.clientConns = G.clientConns.filter(function(c){ return c !== conn; }); broadcast(); });
+      });
+      G.peer.on('error', function(err){ alert('联机出错：' + err.type); });
+    } catch(e){ alert('联机初始化失败：' + e.message); }
+  });
+}
+function joinRoom(code){
+  loadPeerLib(function(){
+    if(G.peer) return;
+    try{
+      G.peer = new Peer(undefined, { debug: 1 });
+      G.peer.on('open', function(){
+        var conn = G.peer.connect(code, { reliable: true });
+        conn.on('open', function(){
+          G.connToHost = conn; G.isHost = false;
+          conn.on('data', function(d){ handleHostMsg(d); });
+          conn.send({ type: 'join' });
+          G.screen = 'room'; render();
+        });
+        conn.on('error', function(){ alert('无法连接到房主。'); });
+      });
+      G.peer.on('error', function(err){ alert('联机出错：' + err.type); });
+    } catch(e){ alert('联机初始化失败：' + e.message); }
+  });
+}
+function handleClientMsg(conn, msg){
+  if(!G.isHost) return;
+  if(msg.type === 'action'){ executeAction(conn.peer, msg.action); }
+  if(msg.type === 'join'){
+    if(G.screen !== 'room'){ conn.send({ type: 'reject' }); return; }
+    var exists = false;
+    for(var i=0;i<G.players.length;i++){ if(G.players[i].peerId === conn.peer){ exists = true; break; } }
+    if(!exists){ G.players.push({ name: '玩家' + (G.players.length + 1), charIdx: null, isBot: false, peerId: conn.peer, selectedLocs: {}, visited: {}, explored: {}, currentLoc: null, entryResult: '', privateClues: [], choices: {}, reasoning: {}, selfDone: false }); }
+    broadcast();
+  }
+}
+function handleHostMsg(msg){
+  if(msg.type === 'state'){
+    G.screen = msg.state.screen; G.chapter = msg.state.chapter;
+    G.players = msg.state.players;
+    G.publicClues = msg.state.publicClues || [];
+    G.chat = msg.state.chat; G.votes = msg.state.votes; G.result = msg.state.result;
+    G.myCharIdx = msg.state.myCharIdx;
+    G.mySelectedLocs = msg.state.mySelectedLocs || {};
+    G.myVisited = msg.state.myVisited || {};
+    G.myExplored = msg.state.myExplored || {};
+    G.myCurrentLoc = msg.state.myCurrentLoc;
+    G.myEntryResult = msg.state.myEntryResult || '';
+    G.myPrivateClues = msg.state.myPrivateClues || [];
+    G.myChoices = msg.state.myChoices || {};
+    G.myReasoning = msg.state.myReasoning || {};
+    G.mySelfDone = msg.state.mySelfDone || false;
+    render();
+  } else if(msg.type === 'reject'){ alert('游戏已开始，无法加入。'); location.reload(); }
+}
+function broadcast(){
+  if(!G.isHost) return;
+  var playersPub = [];
+  for(var i=0;i<G.players.length;i++){ var p = G.players[i]; playersPub.push({ name: p.name, charIdx: p.charIdx, isBot: p.isBot, peerId: p.peerId, selfDone: p.selfDone }); }
+  for(var i=0;i<G.clientConns.length;i++){
+    var conn = G.clientConns[i]; var p = null;
+    for(var j=0;j<G.players.length;j++){ if(G.players[j].peerId === conn.peer){ p = G.players[j]; break; } }
+    var state = { screen: G.screen, chapter: G.chapter, players: playersPub, publicClues: G.publicClues, chat: G.chat, votes: G.votes, result: G.result,
+      myCharIdx: p ? p.charIdx : null, mySelectedLocs: p ? p.selectedLocs : {}, myVisited: p ? p.visited : {}, myExplored: p ? p.explored : {},
+      myCurrentLoc: p ? p.currentLoc : null, myEntryResult: p ? p.entryResult : '', myPrivateClues: p ? p.privateClues : [], myChoices: p ? p.choices : {}, myReasoning: p ? p.reasoning : {}, mySelfDone: p ? p.selfDone : false };
+    conn.send({ type: 'state', state: state });
+  }
+  render();
+}
+
+/* ============================================================
+   动作
+   ============================================================ */
+function act(action){ if(G.isHost){ executeAction('host', action); } else if(G.connToHost){ G.connToHost.send({ type: 'action', action: action }); } }
+function executeAction(peerId, action){
+  var p = null;
+  for(var i=0;i<G.players.length;i++){ if(G.players[i].peerId === peerId){ p = G.players[i]; break; } }
+  if(!p) return;
+
+  if(action.type === 'selectLoc'){
+    if(!p.selectedLocs[G.chapter]) p.selectedLocs[G.chapter] = [];
+    var list = p.selectedLocs[G.chapter];
+    if(list.length >= 2 || list.indexOf(action.locId) >= 0) return;
+    list.push(action.locId);
+  }
+  if(action.type === 'visit'){
+    var sel = p.selectedLocs[G.chapter] || [];
+    if(sel.indexOf(action.locId) < 0) return;
+    if(!p.visited[action.locId]){ p.currentLoc = action.locId; p.visited[action.locId] = true; p.entryResult = ''; }
+  }
+  if(action.type === 'explore'){
+    var locs = DATA.locations[G.chapter] || [];
+    var loc = null;
+    for(var i=0;i<locs.length;i++){ if(locs[i].id === p.currentLoc){ loc = locs[i]; break; } }
+    if(!loc) return;
+    var entry = null;
+    for(var i=0;i<loc.entries.length;i++){ if(loc.entries[i].id === action.entryId){ entry = loc.entries[i]; break; } }
+    if(!entry || p.explored[action.entryId]) return;
+    p.explored[action.entryId] = true;
+    var html = '';
+    if(entry.type === 'dialogue' && entry.lines){ for(var i=0;i<entry.lines.length;i++){ html += '<div class="dialogue-line"><span class="spk">' + entry.lines[i].spk + '：</span><span class="txt">' + entry.lines[i].txt + '</span></div>'; } }
+    else if(entry.type === 'clue' && entry.text){ html = '<div class="narr">' + entry.text + '</div>'; }
+    if(entry.clue){
+      var exists = false;
+      for(var i=0;i<p.privateClues.length;i++){ if(p.privateClues[i].text === entry.clue.text){ exists = true; break; } }
+      if(!exists){ p.privateClues.push(entry.clue); html += '<div class="banner" style="background:#f8f5ff;color:#6b4c8a;font-size:12px;margin-top:8px">🔒 获得私有线索：' + entry.clue.type + '（只有你能看到）</div>'; }
+    }
+    p.entryResult = html;
+  }
+  if(action.type === 'publishClue'){
+    if(!p.privateClues[action.clueIdx]) return;
+    var clue = p.privateClues[action.clueIdx];
+    var exists = false;
+    for(var i=0;i<G.publicClues.length;i++){ if(G.publicClues[i].text === clue.text){ exists = true; break; } }
+    if(!exists){ G.publicClues.push(clue); G.chat.push({ who: '系统', text: p.name + ' 公开了一条线索：' + clue.type, ai: false, sys: true }); }
+  }
+  if(action.type === 'choice'){ p.choices[G.chapter] = action.flag; }
+  if(action.type === 'reasoning'){ if(!p.reasoning) p.reasoning = {}; p.reasoning[G.chapter] = action.flag; }
+  if(action.type === 'selfDone'){ p.selfDone = true; if(G.isHost) checkAllSelfDone(); }
+  if(action.type === 'chat'){ G.chat.push({ who: p.name, text: action.text, ai: false }); if(G.chat.length > 40) G.chat = G.chat.slice(-40); if(G.isHost) triggerAIResponse(action.text); }
+  if(action.type === 'vote'){ G.votes[p.name] = action.targetName; if(G.isHost) checkVoteComplete(); }
+  if(action.type === 'nextChapter'){ if(peerId === 'host') doNextChapter(); }
+  if(action.type === 'startGame'){ if(peerId === 'host') doStartGame(); }
+
+  if(G.isHost) broadcast();
+}
+
+/* ============================================================
+   AI
+   ============================================================ */
+function triggerAIResponse(userText){
+  var bots = G.players.filter(function(p){ return p.isBot; });
+  if(!bots.length) return;
+  var bot = pick(bots); var ch = charById(bot.charIdx);
+  if(!ch) return;
+  var lines = ch.aiDefend.concat(ch.aiAsk); var text = pick(lines);
+  var t = setTimeout(function(){
+    G.chat.push({ who: ch.name, text: text, ai: true });
+    if(G.chat.length > 40) G.chat = G.chat.slice(-40);
+    if(bot.privateClues && bot.privateClues.length > 0 && Math.random() < 0.4){
+      var c = pick(bot.privateClues); var exists = false;
+      for(var i=0;i<G.publicClues.length;i++){ if(G.publicClues[i].text === c.text){ exists = true; break; } }
+      if(!exists){ G.publicClues.push(c); G.chat.push({ who: '系统', text: ch.name + ' 公开了一条线索：' + c.type, ai: false, sys: true }); }
+    }
+    broadcast();
+  }, 1500 + Math.random()*1500);
+  G.aiTimers.push(t);
+}
+function scheduleAI(){
+  if(!G.isHost) return;
+  clearTimers();
+  var bots = G.players.filter(function(p){ return p.isBot; });
+  var delay = 3000;
+  for(var i=0;i<bots.length;i++){
+    (function(bot){
+      var t = setTimeout(function(){
+        if(G.screen !== 'chapter') return;
+        var ch = charById(bot.charIdx); if(!ch) return;
+        var lines = ch.aiDefend.concat(ch.aiAsk); var text = pick(lines);
+        G.chat.push({ who: ch.name, text: text, ai: true });
+        if(G.chat.length > 40) G.chat = G.chat.slice(-40);
+        if(bot.privateClues && bot.privateClues.length > 0 && Math.random() < 0.5){
+          var c = pick(bot.privateClues); var exists = false;
+          for(var i=0;i<G.publicClues.length;i++){ if(G.publicClues[i].text === c.text){ exists = true; break; } }
+          if(!exists){ G.publicClues.push(c); G.chat.push({ who: '系统', text: ch.name + ' 公开了一条线索：' + c.type, ai: false, sys: true }); }
+        }
+        broadcast();
+      }, delay);
+      G.aiTimers.push(t); delay += 4000 + Math.random()*2500;
+    })(bots[i]);
+  }
+}
+function aiVote(){
+  var bots = G.players.filter(function(p){ return p.isBot; });
+  for(var i=0;i<bots.length;i++){ var bot = bots[i]; var ch = charById(bot.charIdx); if(!ch) continue; var target = pick(DATA.chars.filter(function(c){ return c.id !== ch.id; })); G.votes[ch.name] = target.name; }
+}
+function aiAutoExplore(){
+  if(!G.isHost) return;
+  var bots = G.players.filter(function(p){ return p.isBot; });
+  for(var b=0;b<bots.length;b++){
+    var bot = bots[b]; var locs = DATA.locations[G.chapter] || [];
+    var shuffled = shuffle(locs); var selected = shuffled.slice(0, 2);
+    bot.selectedLocs = bot.selectedLocs || {}; bot.selectedLocs[G.chapter] = selected.map(function(l){ return l.id; });
+    bot.visited = bot.visited || {}; bot.explored = bot.explored || {}; bot.privateClues = bot.privateClues || [];
+    bot.reasoning = bot.reasoning || {};
+    // AI 随机选一个推理方向
+    if(DATA.reasoning[G.chapter]){ var rOpt = pick(DATA.reasoning[G.chapter].opts); bot.reasoning[G.chapter] = rOpt.f; }
+    for(var s=0;s<selected.length;s++){
+      var loc = selected[s]; bot.visited[loc.id] = true;
+      var entries = shuffle(loc.entries).slice(0, Math.min(2, loc.entries.length));
+      for(var e=0;e<entries.length;e++){
+        if(!bot.explored[entries[e].id]){
+          bot.explored[entries[e].id] = true;
+          if(entries[e].clue){
+            var exists = false;
+            for(var k=0;k<bot.privateClues.length;k++){ if(bot.privateClues[k].text === entries[e].clue.text){ exists = true; break; } }
+            if(!exists) bot.privateClues.push(entries[e].clue);
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ============================================================
+   流程
+   ============================================================ */
+function doStartGame(){
+  if(!G.isHost) return;
+  var playerCount = G.players.length;
+  if(playerCount < 6){
+    var botCount = 6 - playerCount;
+    var botNames = ['AI·林','AI·陈','AI·刘','AI·苏','AI·张'];
+    for(var i=0;i<botCount;i++){ G.players.push({ name: botNames[i] || ('AI'+(i+1)), charIdx: null, isBot: true, peerId: null, selectedLocs: {}, visited: {}, explored: {}, currentLoc: null, entryResult: '', privateClues: [], choices: {}, reasoning: {}, selfDone: true }); }
+  }
+  var order = shuffle([0,1,2,3,4,5]);
+  for(var i=0;i<G.players.length;i++){
+    G.players[i].charIdx = order[i];
+    G.players[i].selectedLocs = {}; G.players[i].visited = {}; G.players[i].explored = {};
+    G.players[i].currentLoc = null; G.players[i].entryResult = '';
+    G.players[i].privateClues = []; G.players[i].choices = {}; G.players[i].reasoning = {};
+    if(G.players[i].isBot) G.players[i].selfDone = true;
+  }
+  G.screen = 'selfIntro'; G.chapter = 0;
+  G.publicClues = []; G.chat = []; G.votes = {}; G.result = null;
+  broadcast();
+}
+function checkAllSelfDone(){
+  if(!G.isHost) return;
+  for(var i=0;i<G.players.length;i++){ if(!G.players[i].selfDone) return; }
+  G.screen = 'chapter'; aiAutoExplore(); broadcast(); scheduleAI();
+}
+function doNextChapter(){
+  if(!G.isHost) return;
+  clearTimers(); G.chapter++; G.chat = [];
+  if(G.chapter >= DATA.chapters.length){ G.screen = 'accuse'; }
+  else {
+    for(var i=0;i<G.players.length;i++){
+      G.players[i].currentLoc = null; G.players[i].entryResult = '';
+      G.players[i].selectedLocs[G.chapter] = [];
+    }
+    aiAutoExplore();
+  }
+  broadcast();
+  if(G.screen === 'chapter') scheduleAI();
+}
+function checkVoteComplete(){
+  if(!G.isHost) return;
+  if(Object.keys(G.votes).length < G.players.length - 1){ aiVote(); }
+  var humanVoteCount = 0;
+  for(var i=0;i<G.players.length;i++){ if(!G.players[i].isBot) humanVoteCount++; }
+  var actualHumanVotes = 0;
+  for(var k in G.votes){ for(var i=0;i<G.players.length;i++){ if(G.players[i].name === k && !G.players[i].isBot){ actualHumanVotes++; } } }
+  if(actualHumanVotes >= humanVoteCount){
+    var counts = {};
+    for(var k in G.votes){ counts[G.votes[k]] = (counts[G.votes[k]]||0) + 1; }
+    var max = 0, top = null;
+    for(var k in counts){ if(counts[k] > max){ max = counts[k]; top = k; } }
+    G.result = { top: top, counts: counts };
+    G.screen = 'end'; broadcast();
+  }
+}
+
+/* ============================================================
+   渲染
+   ============================================================ */
+function render(){
+  try{
+    if(G.screen === 'lobby') app().innerHTML = lobbyHTML();
+    else if(G.screen === 'room') app().innerHTML = roomHTML();
+    else if(G.screen === 'selfIntro') app().innerHTML = selfIntroHTML();
+    else if(G.screen === 'chapter') app().innerHTML = chapterHTML();
+    else if(G.screen === 'accuse') app().innerHTML = accuseHTML();
+    else if(G.screen === 'end') app().innerHTML = endHTML();
+    bind();
+  } catch(e){
+    app().innerHTML = '<div class="err-box"><b>渲染出错：</b><br>' + e.message + '<br><br>' + (e.stack||'') + '</div>';
+    console.error(e);
+  }
+}
+function lobbyHTML(){
+  var peerStatus = '联机模块加载中…'; var peerClass = '';
+  if(G.peerReady){ peerStatus = '联机模块已就绪'; peerClass = 'ready'; }
+  else if(G.peerError){ peerStatus = '联机模块加载失败，只能单机'; peerClass = 'err'; }
+  return '<div class="center" style="padding-top:30px">'
+    + '<div style="width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(145deg,#c22a30,#8e1a1f);color:#fff;display:grid;place-items:center;font-size:34px;font-weight:700">宪</div>'
+    + '<h1>权利守护者</h1><p class="muted" style="letter-spacing:2px">剧本杀 · 车窗</p></div>'
+    + '<div class="panel mt16"><h3>单人模式</h3><p class="muted">一个人也能玩，系统自动补 AI 队友。</p>'
+    + '<button class="btn" id="soloBtn">单人开始</button></div>'
+    + '<div class="panel"><h3>联机模式</h3>'
+    + '<button class="btn btn-ghost" id="createBtn" ' + (G.peerReady?'':'disabled') + '>创建房间</button>'
+    + '<div class="mt8"><input type="text" id="roomInput" placeholder="粘贴房主的 Peer ID"></div>'
+    + '<button class="btn btn-ghost mt8" id="joinBtn" ' + (G.peerReady?'':'disabled') + '>加入房间</button>'
+    + '<p class="peer-status ' + peerClass + '">' + peerStatus + '</p></div>'
+    + '<div class="music-panel"><h3>🎵 背景音乐</h3>'
+    + '<p class="muted" style="font-size:12px;margin-bottom:8px">加载你的 <b>Charm and Rules</b> 音频。推荐选择本地文件。</p>'
+    + '<button class="btn btn-ghost" id="pickMusicBtn">选择本地音乐文件</button>'
+    + '<div class="mt8"><input type="text" id="musicUrlInput" placeholder="或粘贴音频直链 URL（mp3/m4a）"></div>'
+    + '<button class="btn btn-ghost mt8" id="loadMusicUrlBtn">加载 URL</button>'
+    + '<div class="status" id="musicStatus">尚未加载音乐。右下角 ♪ 按钮可播放/暂停。</div>'
+    + '</div>';
+}
+function roomHTML(){
+  var isHost = G.isHost;
+  var html = '<div class="topbar"><span class="chip">房间</span><span class="chip chip-gold">' + G.players.length + ' / 6 人</span></div>';
+  if(isHost){ html += '<div class="panel"><h3>房间号（发给朋友）</h3><input type="text" value="' + G.roomCode + '" readonly style="font-size:12px"><p class="muted" style="font-size:11px">朋友在联机模式粘贴这串 ID 加入。</p></div>'; }
+  else { html += '<div class="panel"><h3>房间</h3><p class="muted">已连接，等待房主开始游戏…</p></div>'; }
+  html += '<div class="panel"><h3>玩家列表</h3><ul class="player-list">';
+  for(var i=0;i<G.players.length;i++){ var p = G.players[i]; var tag = p.isBot ? '<span class="tag tag-bot">AI</span>' : (p.peerId === 'host' ? '<span class="tag tag-gold">房主</span>' : '<span class="tag tag-green">在线</span>'); html += '<li><span>' + p.name + '</span>' + tag + '</li>'; }
+  html += '</ul></div>';
+  if(isHost){ html += '<button class="btn" id="startBtn">开始游戏' + (G.players.length < 6 ? '（自动补 AI 到 6 人）' : '') + '</button>'; }
+  else { html += '<p class="muted center mt16">等待房主开始…</p>'; }
+  return html;
+}
+function selfIntroHTML(){
+  var myCharObj = getMyChar();
+  if(!myCharObj) return '<p class="center muted" style="padding-top:40px">角色分配中…</p>';
+  var done = getMySelfDone();
+  return '<div class="banner gold">🎭 自我介绍环节</div>'
+    + '<div class="reveal-card"><div class="avatar">' + myCharObj.emoji + '</div><div class="name">' + myCharObj.name + '</div><div class="pub">' + myCharObj.info + '</div></div>'
+    + '<div class="panel"><h3>你的任务</h3><div class="task-box"><div class="lbl">公 开 任 务</div><div class="txt">' + myCharObj.task + '</div></div></div>'
+    + '<div class="panel"><h3>你的自我介绍</h3><div class="task-box"><div class="lbl">请以角色身份介绍自己</div><div class="txt" style="white-space:pre-wrap">' + myCharObj.selfIntro + '</div></div>'
+    + (done ? '<div class="banner ok">✅ 已完成</div>' : '<button class="btn" id="introDone">完成自我介绍</button>')
+    + '</div>'
+    + '<p class="center muted">' + countSelfDone() + ' / ' + G.players.length + ' 人已完成</p>';
+}
+function chapterHTML(){
+  var myCharObj = getMyChar();
+  if(!myCharObj) return '<p class="center muted">角色载入失败。</p>';
+  var ch = myCharObj.chapters[G.chapter];
+  if(!ch) return '<p class="center muted">章节载入中…</p>';
+  var locs = DATA.locations[G.chapter] || [];
+  var mySel = getMySelectedLocs()[G.chapter] || [];
+  var total = locs.length;
+  var visitedCount = 0;
+  for(var i=0;i<locs.length;i++){ if(getMyVisited()[locs[i].id]) visitedCount++; }
+  var allExplored = visitedCount >= mySel.length && mySel.length === 2;
+
+  var choiceHTML = '';
+  if(ch.choice){
+    var picked = getMyChoices()[G.chapter];
+    choiceHTML = '<div class="choice-box"><div class="q">🤔 ' + ch.choice.q + '</div>';
+    for(var i=0;i<ch.choice.opts.length;i++){ var o = ch.choice.opts[i]; choiceHTML += '<button class="choice-opt ' + (picked === o.f ? 'picked' : '') + '" data-choice="' + o.f + '">' + o.t + '</button>'; }
+    choiceHTML += '</div>';
+  }
+
+  // 推理选择题
+  var reasoningHTML = '';
+  var rData = DATA.reasoning[G.chapter];
+  if(rData){
+    var rPicked = getMyReasoning()[G.chapter];
+    reasoningHTML = '<div class="reason-box"><div class="rq">🧠 推理选择 · ' + rData.q + '</div>';
+    for(var i=0;i<rData.opts.length;i++){ var o = rData.opts[i]; reasoningHTML += '<button class="reason-opt ' + (rPicked === o.f ? 'picked' : '') + '" data-reasoning="' + o.f + '">' + o.t + '</button>'; }
+    reasoningHTML += '<p class="muted" style="font-size:11px;margin-top:6px">选对方向会获得隐藏推理分，不影响剧情走向。</p></div>';
+  }
+
+  var locView = '';
+  var curLoc = getMyCurrentLoc();
+  if(curLoc){
+    var loc = null;
+    for(var i=0;i<locs.length;i++){ if(locs[i].id === curLoc){ loc = locs[i]; break; } }
+    if(loc){
+      locView = '<div class="location-view"><div class="lv-head">' + loc.icon + ' ' + loc.name + '</div><div class="lv-desc">' + loc.desc + '</div>';
+      for(var i=0;i<loc.entries.length;i++){ var e = loc.entries[i]; var done = getMyExplored()[e.id]; locView += '<button class="entry-btn ' + (done ? 'done' : '') + '" data-entry="' + e.id + '"><span class="ebi">' + e.icon + '</span><span class="ebn">' + e.name + '<span class="ebs">' + (done ? '✓ 已探索' : '点击查看') + '</span></span></button>'; }
+      var resultHTML = getMyEntryResult(); if(resultHTML) locView += '<div class="dialogue-box">' + resultHTML + '</div>';
+      locView += '</div>';
+    }
+  }
+
+  var privClues = getMyPrivateClues();
+  var privHTML = '';
+  if(privClues.length){
+    for(var i=0;i<privClues.length;i++){
+      var e = privClues[i];
+      privHTML += '<div class="evidence private"><div class="etype">🔒 ' + e.type + '</div>' + e.text;
+      var alreadyPub = false;
+      for(var k=0;k<G.publicClues.length;k++){ if(G.publicClues[k].text === e.text){ alreadyPub = true; break; } }
+      if(alreadyPub){ privHTML += '<div class="cred high" style="margin-top:6px">✓ 已公开</div>'; }
+      else { privHTML += '<button class="btn-mini mt8" data-publish="' + i + '" style="margin-left:0">公开这条线索</button>'; }
+      privHTML += '</div>';
+    }
+  } else { privHTML = '<p class="muted">你还没有获得线索。进入地图探索吧。</p>'; }
+
+  var pubHTML = '';
+  if(G.publicClues.length){
+    for(var i=0;i<G.publicClues.length;i++){ var e = G.publicClues[i]; var cc = e.cred === 'low' ? 'low' : (e.cred === 'mid' ? 'mid' : 'high'); var ct = e.cred === 'low' ? '可信度低' : (e.cred === 'mid' ? '可信度中' : '可信度高'); pubHTML += '<div class="evidence"><div class="etype">' + e.type + '</div>' + e.text + '<div class="cred ' + cc + '">' + ct + '</div></div>'; }
+  } else { pubHTML = '<p class="muted">还没有公开的线索。AI 会在讨论中公开部分线索。</p>'; }
+
+  var mapHTML = '';
+  var selectedCount = mySel.length;
+  for(var i=0;i<locs.length;i++){
+    var l = locs[i]; var isSel = mySel.indexOf(l.id) >= 0; var isVis = getMyVisited()[l.id];
+    var cls = 'map-loc';
+    if(isVis) cls += ' visited'; else if(isSel) cls += ' selected'; else if(selectedCount >= 2) cls += ' disabled';
+    mapHTML += '<div class="' + cls + '" data-loc="' + l.id + '"><div class="ico">' + l.icon + '</div><div class="nm">' + l.name + '</div><div class="st">' + (isVis ? '✓ 已访问' : (isSel ? '已选择' : '未选择')) + '</div></div>';
+  }
+
+  var chatHTML = '';
+  if(G.chat.length){
+    for(var i=0;i<G.chat.length;i++){ var m = G.chat[i]; var cls = m.ai ? 'ai' : ''; if(m.sys) cls = 'sys'; chatHTML += '<div class="chat-line ' + cls + '"><span class="who">' + m.who + '：</span>' + m.text + '</div>'; }
+  } else { chatHTML = '<p class="muted">还没有人发言。</p>'; }
+
+  var nextDisabled = selectedCount < 2 || !allExplored;
+  var nextLabel = G.chapter + 1 >= DATA.chapters.length ? '进入最终指认' : '进入第 ' + (G.chapter+2) + ' 章';
+  if(selectedCount < 2) nextLabel = '请选择 2 个地点'; else if(!allExplored) nextLabel = '还有选定地点未探索';
+  var canNext = G.isHost && !nextDisabled;
+  if(!G.isHost) nextLabel = '等待房主推进…';
+
+  return '<div class="topbar"><span class="chip">第 ' + (G.chapter+1) + ' / ' + DATA.chapters.length + ' 章</span><span class="chip chip-gold">' + DATA.chapters[G.chapter] + '</span></div>'
+    + '<div class="script-box"><div class="chapter">你的剧本</div><div class="title">' + myCharObj.name + ' · 第' + (G.chapter+1) + '章</div><div class="txt">' + ch.script + '</div>' + (ch.hook ? '<div class="hook">💭 ' + ch.hook + '</div>' : '') + '</div>'
+    + '<div class="panel panel-blue"><h3>🗺️ 场景探索 · 四选二（已选 ' + selectedCount + ' / 2）</h3><p class="muted" style="font-size:12px;margin-bottom:10px">每章只能选择 <b>2 个地点</b>进入。选定后进入这两个地点探索，其他地点无法进入。</p><div class="map-grid">' + mapHTML + '</div></div>'
+    + locView + choiceHTML + reasoningHTML
+    + '<div class="panel panel-priv"><h3>🔒 我的私有线索（' + privClues.length + ' 条）</h3><p class="muted" style="font-size:11.5px;margin-bottom:8px">这些线索只有你能看到。点"公开"后，其他玩家才可以看到。</p>' + privHTML + '</div>'
+    + '<div class="panel"><h3>📢 已公开线索（' + G.publicClues.length + ' 条）</h3>' + pubHTML + '</div>'
+    + '<div class="panel"><h3>💬 讨论区</h3><div class="chat-box">' + chatHTML + '</div>'
+    + '<div class="row mt8"><input type="text" id="chatInput" placeholder="输入发言…" style="flex:3"><button class="btn btn-sm" id="chatSend" style="flex:1">发送</button></div></div>'
+    + '<button class="btn" id="nextChapter" ' + (!canNext ? 'disabled' : '') + '>' + nextLabel + '</button>';
+}
+function accuseHTML(){
+  var myCharObj = getMyChar();
+  if(!myCharObj) return '<p class="center muted">角色载入失败。</p>';
+  var html = '<div class="banner blue">🔍 最终指认 · 谁该为周晓棠的死负主要责任？</div>';
+  html += '<div class="panel"><h3>公共线索汇总（' + G.publicClues.length + ' 条）</h3>';
+  for(var i=0;i<G.publicClues.length;i++){ html += '<div class="evidence"><div class="etype">' + G.publicClues[i].type + '</div>' + G.publicClues[i].text + '</div>'; }
+  html += '</div>';
+  var myVote = G.votes[myPlayerName()];
+  html += '<div class="panel"><h3>选择你要指认的人</h3>';
+  for(var i=0;i<DATA.chars.length;i++){
+    var ch = DATA.chars[i];
+    if(ch.id === myCharObj.id) continue;
+    html += '<div class="char-card ' + (myVote === ch.name ? 'selected' : '') + '" data-vote="' + ch.name + '" style="display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid #e6e2d9;border-radius:14px;padding:13px;margin-bottom:8px;cursor:pointer"><div style="width:50px;height:50px;border-radius:12px;display:grid;place-items:center;font-size:26px;background:#f3efe7">' + ch.emoji + '</div><div style="flex:1"><div style="font-weight:700;font-size:15px">' + ch.name + '</div><div style="font-size:12.5px;color:#6b7280">' + ch.info + '</div></div></div>';
+  }
+  html += '</div>';
+  if(myVote) html += '<p class="muted center">已指认：' + myVote + '</p>';
+  else html += '<p class="muted center" style="font-size:12px">点击角色卡完成指认</p>';
+  return html;
+}
+function endHTML(){
+  var myCharObj = getMyChar();
+  var r = G.result || { top: '' };
+  var topId = null;
+  for(var i=0;i<DATA.chars.length;i++){ if(DATA.chars[i].name === r.top){ topId = DATA.chars[i].id; break; } }
+  var ending = DATA.endings[topId] || DATA.endings.zhaodi;
+  var toneColor = ending.tone === 'ok' ? '#1f8a5b' : (ending.tone === 'partial' ? '#a8861a' : '#c0392b');
+
+  // ============ 评分计算 ============
+  var accuseScore = 0;
+  if(topId === 'zhaodi') accuseScore = 50;
+  else if(topId === 'chen') accuseScore = 25;
+  
+  var myReasoning = G.isHost ? (myPlayer() ? myPlayer().reasoning : {}) : G.myReasoning;
+  var reasoningScore = 0;
+  var reasoningDetails = [];
+  for(var i=0;i<DATA.reasoning.length;i++){
+    var rData = DATA.reasoning[i];
+    var picked = myReasoning[i];
+    var opt = null;
+    for(var j=0;j<rData.opts.length;j++){ if(rData.opts[j].f === picked){ opt = rData.opts[j]; break; } }
+    var sc = opt ? opt.score : 0;
+    reasoningScore += sc;
+    reasoningDetails.push({ q: rData.q, got: sc, max: 15, correct: sc > 0 });
+  }
+  
+  var clueScore = 0;
+  var totalClues = 0;
+  for(var ch=0;ch<DATA.locations.length;ch++){
+    for(var l=0;l<DATA.locations[ch].length;l++){
+      for(var e=0;e<DATA.locations[ch][l].entries.length;e++){
+        if(DATA.locations[ch][l].entries[e].clue) totalClues++;
+      }
+    }
+  }
+  var gotClues = G.publicClues.length + (G.isHost && myPlayer() ? myPlayer().privateClues.length : G.myPrivateClues.length);
+  if(gotClues >= 10) clueScore = 25;
+  else if(gotClues >= 6) clueScore = 18;
+  else if(gotClues >= 3) clueScore = 10;
+  else clueScore = 5;
+  
+  var totalScore = accuseScore + reasoningScore + clueScore;
+  var rank = '需要努力'; var rankColor = '#c0392b';
+  if(totalScore >= 130){ rank = '推理大师'; rankColor = '#c9a227'; }
+  else if(totalScore >= 100){ rank = '优秀侦探'; rankColor = '#1f8a5b'; }
+  else if(totalScore >= 70){ rank = '合格调查者'; rankColor = '#3a5a8c'; }
+  
+  var scoreHTML = '<div class="score-box">'
+    + '<div class="st">最 终 评 分</div>'
+    + '<div class="score-row"><span class="sr-name">最终指认</span><span class="sr-val ' + (accuseScore===50?'full':(accuseScore>0?'':'zero')) + '">' + accuseScore + ' / 50</span></div>';
+  for(var i=0;i<reasoningDetails.length;i++){
+    var d = reasoningDetails[i];
+    scoreHTML += '<div class="score-row"><span class="sr-name">' + d.q + '</span><span class="sr-val ' + (d.correct?'full':'zero') + '">' + d.got + ' / ' + d.max + '</span></div>';
+  }
+  scoreHTML += '<div class="score-row"><span class="sr-name">线索收集（' + gotClues + ' 条）</span><span class="sr-val">' + clueScore + ' / 25</span></div>';
+  scoreHTML += '<div class="score-total"><div class="stv">' + totalScore + '</div><div class="stl">总 分 / 150</div><div class="score-rank" style="background:linear-gradient(135deg,' + rankColor + ',' + rankColor + ')">' + rank + '</div></div>';
+  scoreHTML += '</div>';
+
+  var html = '<div class="ending-box"><div class="et" style="color:' + toneColor + '">' + ending.title + '</div><div class="ed">' + ending.text + '</div></div>';
+  html += scoreHTML;
+  html += '<div class="recap-truth"><div class="lbl">案 情 复 盘</div><div class="txt">' + DATA.truth + '</div></div>';
+  html += '<div class="panel"><h3>七层反转</h3>';
+  for(var i=0;i<DATA.twists.length;i++){ html += '<div class="twist-box"><div class="tl">' + DATA.twists[i].title + '</div><div class="tt">' + DATA.twists[i].text + '</div></div>'; }
+  html += '</div>';
+  html += '<div class="panel"><h3>各角色真实情况</h3>';
+  for(var i=0;i<DATA.chars.length;i++){ var c = DATA.chars[i]; html += '<div class="recap-role"><div class="rn">' + c.emoji + ' ' + c.name + '</div><div class="rt">' + (DATA.roleTruth[c.name] || c.info) + '</div></div>'; }
+  html += '</div>';
+  if(myCharObj) html += '<div class="panel panel-gold"><h3>🎯 你的任务</h3><p style="font-size:13.5px;color:#5a4a10">' + myCharObj.task + '</p></div>';
+  html += '<div class="monologue"><div class="ml">招 娣 的 独 白</div><div class="mt">' + DATA.monologue + '</div></div>';
+  html += '<div class="elevation"><div class="el">案 件 之 后</div><div class="et">' + DATA.elevation + '</div></div>';
+  html += '<div class="panel"><h3>宪法知识点</h3>';
+  for(var i=0;i<DATA.laws.length;i++){ html += '<div class="recap-law">📖 ' + DATA.laws[i] + '</div>'; }
+  html += '</div>';
+  html += '<button class="btn" id="restart">再来一局</button>';
+  return html;
+}
+
+/* ============================================================
+   我的状态访问器
+   ============================================================ */
+function getMyChar(){ if(G.isHost){ var mp = myPlayer(); if(mp && mp.charIdx !== null) return DATA.chars[mp.charIdx]; return null; } if(G.myCharIdx !== null) return DATA.chars[G.myCharIdx]; return null; }
+function getMySelectedLocs(){ if(G.isHost){ var p = myPlayer(); return p ? p.selectedLocs : {}; } return G.mySelectedLocs; }
+function getMyVisited(){ if(G.isHost){ var p = myPlayer(); return p ? p.visited : {}; } return G.myVisited; }
+function getMyExplored(){ if(G.isHost){ var p = myPlayer(); return p ? p.explored : {}; } return G.myExplored; }
+function getMyCurrentLoc(){ if(G.isHost){ var p = myPlayer(); return p ? p.currentLoc : null; } return G.myCurrentLoc; }
+function getMyEntryResult(){ if(G.isHost){ var p = myPlayer(); return p ? p.entryResult : ''; } return G.myEntryResult; }
+function getMyPrivateClues(){ if(G.isHost){ var p = myPlayer(); return p ? p.privateClues : []; } return G.myPrivateClues; }
+function getMyChoices(){ if(G.isHost){ var p = myPlayer(); return p ? p.choices : {}; } return G.myChoices; }
+function getMyReasoning(){ if(G.isHost){ var p = myPlayer(); return p ? p.reasoning : {}; } return G.myReasoning; }
+function getMySelfDone(){ if(G.isHost){ var p = myPlayer(); return p ? p.selfDone : false; } return G.mySelfDone; }
+function myPlayerName(){ if(G.isHost){ var p = myPlayer(); return p ? p.name : ''; } for(var i=0;i<G.players.length;i++){ if(G.players[i].peerId !== 'host' && !G.players[i].isBot){ return G.players[i].name; } } return ''; }
+function countSelfDone(){ var n=0; for(var i=0;i<G.players.length;i++){ if(G.players[i].selfDone) n++; } return n; }
+
+/* ============================================================
+   事件
+   ============================================================ */
+function bind(){
+  var soloBtn = $('#soloBtn');
+  if(soloBtn) soloBtn.onclick = function(){ G.isHost = true; G.roomCode = 'SOLO'; G.players = [{ name: '你', charIdx: null, isBot: false, peerId: 'host', selectedLocs: {}, visited: {}, explored: {}, currentLoc: null, entryResult: '', privateClues: [], choices: {}, reasoning: {}, selfDone: false }]; G.screen = 'room'; render(); };
+  var createBtn = $('#createBtn'); if(createBtn) createBtn.onclick = createRoom;
+  var joinBtn = $('#joinBtn'); if(joinBtn) joinBtn.onclick = function(){ var code = ($('#roomInput').value || '').trim(); if(!code){ alert('请输入房主的 Peer ID。'); return; } joinRoom(code); };
+  var startBtn = $('#startBtn'); if(startBtn) startBtn.onclick = function(){ if(!G.isHost) return; doStartGame(); };
+  var introDone = $('#introDone'); if(introDone) introDone.onclick = function(){ if(G.isHost) executeAction('host', { type: 'selfDone' }); else act({ type: 'selfDone' }); };
+  var nextChapter = $('#nextChapter'); if(nextChapter) nextChapter.onclick = function(){ if(G.isHost) executeAction('host', { type: 'nextChapter' }); else act({ type: 'nextChapter' }); };
+  var chatSend = $('#chatSend'); if(chatSend) chatSend.onclick = function(){ var input = $('#chatInput'); var text = (input.value || '').trim(); if(!text) return; act({ type: 'chat', text: text }); input.value = ''; };
+  var chatInput = $('#chatInput'); if(chatInput) chatInput.onkeydown = function(e){ if(e.key === 'Enter') chatSend.click(); };
+  var restart = $('#restart'); if(restart) restart.onclick = function(){ if(G.peer){ try{ G.peer.destroy(); }catch(e){} } G.peer = null; G.isHost = false; G.roomCode = ''; G.connToHost = null; G.clientConns = []; G.players = []; G.chapter = 0; G.publicClues = []; G.chat = []; G.votes = {}; G.result = null; G.myCharIdx = null; G.mySelectedLocs = {}; G.myVisited = {}; G.myExplored = {}; G.myCurrentLoc = null; G.myEntryResult = ''; G.myPrivateClues = []; G.myChoices = {}; G.myReasoning = {}; G.mySelfDone = false; clearTimers(); G.screen = 'lobby'; render(); };
+
+  var pickMusicBtn = $('#pickMusicBtn'); if(pickMusicBtn) pickMusicBtn.onclick = function(){ document.getElementById('musicFile').click(); };
+  var musicFile = $('#musicFile'); if(musicFile) musicFile.onchange = function(e){ var f = e.target.files && e.target.files[0]; if(f) music.loadFile(f); };
+  var loadMusicUrlBtn = $('#loadMusicUrlBtn'); if(loadMusicUrlBtn) loadMusicUrlBtn.onclick = function(){ var url = ($('#musicUrlInput').value || '').trim(); if(!url){ alert('请先粘贴音频 URL。'); return; } music.loadUrl(url); };
+
+  var choices = document.querySelectorAll('[data-choice]');
+  for(var i=0;i<choices.length;i++){ (function(el){ el.onclick = function(){ act({ type: 'choice', flag: el.getAttribute('data-choice') }); }; })(choices[i]); }
+  var reasonOpts = document.querySelectorAll('[data-reasoning]');
+  for(var i=0;i<reasonOpts.length;i++){ (function(el){ el.onclick = function(){ act({ type: 'reasoning', flag: el.getAttribute('data-reasoning') }); }; })(reasonOpts[i]); }
+  var locs = document.querySelectorAll('[data-loc]');
+  for(var i=0;i<locs.length;i++){
+    (function(el){
+      el.onclick = function(){
+        var locId = el.getAttribute('data-loc');
+        var mySel = getMySelectedLocs()[G.chapter] || [];
+        if(mySel.indexOf(locId) >= 0){ act({ type: 'visit', locId: locId }); }
+        else if(mySel.length < 2){ act({ type: 'selectLoc', locId: locId }); }
+      };
+    })(locs[i]);
+  }
+  var entries = document.querySelectorAll('[data-entry]');
+  for(var i=0;i<entries.length;i++){ (function(el){ el.onclick = function(){ act({ type: 'explore', entryId: el.getAttribute('data-entry') }); }; })(entries[i]); }
+  var pubs = document.querySelectorAll('[data-publish]');
+  for(var i=0;i<pubs.length;i++){ (function(el){ el.onclick = function(){ act({ type: 'publishClue', clueIdx: parseInt(el.getAttribute('data-publish')) }); }; })(pubs[i]); }
+  var votes = document.querySelectorAll('[data-vote]');
+  for(var i=0;i<votes.length;i++){ (function(el){ el.onclick = function(){ act({ type: 'vote', targetName: el.getAttribute('data-vote') }); }; })(votes[i]); }
+}
+
+/* ============================================================
+   启动
+   ============================================================ */
+music.init();
+render();
+})();
+</script>
+</body>
+</html>
